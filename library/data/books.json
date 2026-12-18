@@ -1,0 +1,13 @@
+{
+  "books": [
+    {
+      "id": "demo",
+      "title": "Where the Moon Rests",
+      "genre": "Slice of Life",
+      "description": "A small preview book to test the reading room. Replace it with one of your own stories whenever you're ready.",
+      "coverLine": "A LIBRARY PREVIEW",
+      "coverTone": "navy",
+      "status": "Design preview"
+    }
+  ]
+}

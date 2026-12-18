@@ -1,0 +1,98 @@
+const params=new URLSearchParams(location.search);
+const bookId=params.get("book")||"demo";
+const leftPage=document.getElementById("leftPage");
+const rightPage=document.getElementById("rightPage");
+const spread=document.getElementById("bookSpread");
+const previousButton=document.getElementById("previousButton");
+const nextButton=document.getElementById("nextButton");
+const tocBackdrop=document.getElementById("tocBackdrop");
+let book=null,pages=[],pageIndex=0,fontSize=15,turning=false;
+const progressKey="aevielle-library-progress-"+bookId;
+const isMobile=()=>window.matchMedia("(max-width: 650px)").matches;
+function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function makePages(chapter){
+  const result=[];
+  (chapter.paragraphs||[]).forEach((paragraph,index)=>{
+    const chunks=String(paragraph).match(/.{1,470}(?:\s|$)/g)||[paragraph];
+    chunks.forEach(chunk=>result.push({html:"<p>"+escapeHTML(chunk.trim())+"</p>",chapter:chapter.title,chapterIndex:chapter.index}));
+  });
+  if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index});
+  result[0].opening=true;
+  return result;
+}
+function buildPages(){
+  pages=[];
+  book.chapters.forEach((chapter,index)=>{
+    chapter.index=index;
+    pages.push(...makePages(chapter));
+  });
+  if(!pages.length)pages=[{html:"<p>This book is waiting for its first chapter. ♡</p>",chapter:"A beginning",chapterIndex:0,opening:true}];
+  const saved=Number(localStorage.getItem(progressKey)||0);
+  pageIndex=Math.max(0,Math.min(pages.length-1,saved));
+  render();
+}
+function pageHTML(page,number){
+  if(!page)return "";
+  return (page.opening?'<p class="chapter-kicker">CHAPTER '+String(page.chapterIndex+1).padStart(2,"0")+'</p><h2>'+escapeHTML(page.chapter)+'</h2>':"")+page.html;
+}
+function render(){
+  const mobile=isMobile();
+  const left=mobile?null:pages[pageIndex];
+  const right=pages[mobile?pageIndex:pageIndex+1];
+  leftPage.innerHTML=left?pageHTML(left,pageIndex+1):"";
+  rightPage.innerHTML=right?pageHTML(right,mobile?pageIndex+1:pageIndex+2):'<div class="page-inner"><p>The End.</p></div>';
+  document.getElementById("leftNumber").textContent=left?String(pageIndex+1):"";
+  document.getElementById("rightNumber").textContent=right?String(mobile?pageIndex+1:pageIndex+2):"";
+  const progress=Math.min(100,Math.round((pageIndex+1)/pages.length*100));
+  document.getElementById("progressFill").style.width=progress+"%";
+  document.getElementById("progressText").textContent=progress+"%";
+  previousButton.disabled=pageIndex<=0;
+  nextButton.disabled=pageIndex>=(pages.length-(mobile?1:2));
+  localStorage.setItem(progressKey,String(pageIndex));
+  document.querySelectorAll(".page-inner").forEach(el=>el.style.fontSize=fontSize+"px");
+}
+function turn(direction){
+  if(turning)return;
+  const step=isMobile()?1:2;
+  const next=pageIndex+(direction*step);
+  if(next<0||next>=pages.length)return;
+  turning=true;
+  spread.classList.remove("turn-next","turn-prev");
+  void spread.offsetWidth;
+  spread.classList.add(direction>0?"turn-next":"turn-prev");
+  setTimeout(()=>{pageIndex=next;render();spread.classList.remove("turn-next","turn-prev");turning=false;},260);
+}
+function renderTOC(){
+  const list=document.getElementById("tocList");
+  list.innerHTML=book.chapters.map((chapter,index)=>'<button class="toc-item" type="button" data-chapter="'+index+'"><span>'+String(index+1).padStart(2,"0")+' · '+escapeHTML(chapter.title)+'</span><small>Open ↗</small></button>').join("");
+  list.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{
+    const index=Number(button.dataset.chapter);
+    const target=pages.findIndex(page=>page.chapterIndex===index);
+    pageIndex=Math.max(0,target);render();tocBackdrop.hidden=true;
+  }));
+}
+previousButton.addEventListener("click",()=>turn(-1));
+nextButton.addEventListener("click",()=>turn(1));
+document.getElementById("tocButton").addEventListener("click",()=>{renderTOC();tocBackdrop.hidden=false;});
+document.getElementById("closeToc").addEventListener("click",()=>tocBackdrop.hidden=true);
+tocBackdrop.addEventListener("click",event=>{if(event.target===tocBackdrop)tocBackdrop.hidden=true;});
+document.getElementById("smallerButton").addEventListener("click",()=>{fontSize=Math.max(12,fontSize-1);render();});
+document.getElementById("largerButton").addEventListener("click",()=>{fontSize=Math.min(21,fontSize+1);render();});
+document.getElementById("themeButton").addEventListener("click",()=>document.body.classList.toggle("night-paper"));
+document.getElementById("fullscreenButton").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch{}});
+document.addEventListener("keydown",event=>{if(event.key==="ArrowRight")turn(1);if(event.key==="ArrowLeft")turn(-1);if(event.key==="Escape")tocBackdrop.hidden=true;});
+let touchStart=0;
+spread.addEventListener("touchstart",event=>{touchStart=event.changedTouches[0].clientX;},{passive:true});
+spread.addEventListener("touchend",event=>{const delta=event.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>45)turn(delta<0?1:-1);},{passive:true});
+window.addEventListener("resize",render);
+fetch("data/"+encodeURIComponent(bookId)+".json").then(response=>{if(!response.ok)throw new Error("Book not found");return response.json();}).then(data=>{
+  book=data;document.title=data.title+" — Aevielle Library";
+  document.getElementById("bookTitle").textContent=data.title;
+  document.getElementById("bookByline").textContent=(data.author||"Aevielle")+" · "+(data.year||"");
+  buildPages();
+}).catch(()=>{
+  document.getElementById("bookTitle").textContent="A quiet shelf";
+  document.getElementById("bookByline").textContent="This book could not be found.";
+  leftPage.innerHTML="";rightPage.innerHTML="<p>Return to the library and choose a story from the shelves. ♡</p>";
+  previousButton.disabled=true;nextButton.disabled=true;
+});

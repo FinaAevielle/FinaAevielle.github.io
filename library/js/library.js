@@ -1,0 +1,34 @@
+const grid=document.getElementById("bookGrid");
+const searchInput=document.getElementById("searchInput");
+const filterButtons=[...document.querySelectorAll(".filter-chip")];
+let books=[];
+let activeFilter="all";
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function coverMarkup(book){
+  const tone=["rose","navy","sage"].includes(book.coverTone)?book.coverTone:"";
+  return '<div class="cover '+tone+'"><span class="cover-moon">☾</span><div><div class="cover-title">'+escapeHTML(book.title)+'</div><div class="cover-subtitle">'+escapeHTML(book.coverLine||"A STORY BY AEVIELLE")+'</div></div></div>';
+}
+function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+  const q=searchInput.value.trim().toLowerCase();
+  const visible=books.filter(book=>{
+    const matchesFilter=activeFilter==="all"||book.genre===activeFilter;
+    const haystack=[book.title,book.description,book.genre].join(" ").toLowerCase();
+    return matchesFilter&&haystack.includes(q);
+  });
+  if(!visible.length){
+    grid.innerHTML='<div class="empty-state"><strong>The shelves are quiet for now.</strong><span>No stories match this little search. Try another word or filter. ♡</span></div>';
+    return;
+  }
+  grid.innerHTML=visible.map(book=>'<article class="book-card">'+coverMarkup(book)+'<div class="book-meta"><span class="genre">'+escapeHTML(book.genre||"Other")+'</span><h3>'+escapeHTML(book.title)+'</h3><p>'+escapeHTML(book.description||"A story waiting to be discovered.")+'</p><div class="book-actions"><span>'+escapeHTML(book.status||"Available")+'</span><a href="reader.html?book='+encodeURIComponent(book.id)+'">Open book ↗</a></div></div></article>').join("");
+}
+filterButtons.forEach(button=>button.addEventListener("click",()=>{
+  activeFilter=button.dataset.filter;
+  filterButtons.forEach(item=>item.classList.toggle("active",item===button));
+  render();
+}));
+searchInput.addEventListener("input",render);
+fetch("data/books.json").then(response=>{if(!response.ok)throw new Error("catalog unavailable");return response.json();}).then(data=>{books=Array.isArray(data.books)?data.books:[];render();}).catch(()=>{
+  grid.innerHTML='<div class="empty-state"><strong>The catalogue could not be opened.</strong><span>Please refresh the page in a moment. ♡</span></div>';
+});
