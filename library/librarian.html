@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d31">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A private desk for the librarian of Aevielle Library.">
+  <title>The Librarian's Desk — Aevielle Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/librarian.css">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✧</span><span>AEVIELLE <small>LIBRARY</small></span></a>
+    <a class="back-link" href="index.html">← Back to the shelves</a>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <p class="eyebrow">✦ A PRIVATE CORNER ✦</p>
+      <h1>The Librarian's <em>Desk.</em></h1>
+      <p>A quiet place to tend the notes, letters, and little worlds entrusted to this library.</p>
+    </section>
+
+    <section class="login-card" id="loginPanel">
+      <div class="moon-mark">☾</div>
+      <p class="eyebrow">WELCOME BACK, LIBRARIAN</p>
+      <h2>Unlock your desk.</h2>
+      <p class="muted">Sign in with the librarian account connected to this library.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="Your librarian email">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        <button class="primary-button" type="submit">Enter the library <span>↗</span></button>
+      </form>
+      <p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+      <p class="tiny-note">Access is restricted to an account explicitly authorised by the librarian.</p>
+    </section>
+
+    <section class="desk hidden" id="deskPanel">
+      <div class="desk-top">
+        <div><p class="eyebrow">YOUR LITTLE CONSTELLATION</p><h2>Good to see you.</h2><p class="muted" id="signedInAs"></p></div>
+        <button class="quiet-button" id="signOutButton" type="button">Sign out ↗</button>
+      </div>
+      <div class="stats">
+        <article><span>Awaiting review</span><strong id="pendingCount">—</strong></article>
+        <article><span>Published notes</span><strong id="approvedCount">—</strong></article>
+        <article><span>Private letters</span><strong id="letterCount">—</strong></article>
+      </div>
+      <nav class="desk-tabs" aria-label="Desk sections">
+        <button class="tab active" data-tab="pending" type="button">Pending notes</button>
+        <button class="tab" data-tab="published" type="button">Published notes</button>
+        <button class="tab" data-tab="letters" type="button">Private letters</button>
+      </nav>
+      <div class="desk-content" id="deskContent"><p class="muted">Opening the drawers…</p></div>
+      <p class="status" id="deskStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer><a href="index.html">♡ Aevielle Library</a><span>Kept safely beneath the moon.</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/librarian.js" defer></script>
+</body>
+</html>
