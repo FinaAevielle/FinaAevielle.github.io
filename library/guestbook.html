@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d31">
+  <meta name="description" content="Leave a little note or send private feedback to Aevielle Library.">
+  <title>Letters & Little Notes — Aevielle Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/guestbook.css">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">✧</span><span>AEVIELLE <small>LIBRARY</small></span></a>
+    <nav aria-label="Main navigation"><a href="index.html">← Back to the shelves</a><a href="#guestbook">Guestbook</a><a href="#letters">Private feedback</a></nav>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">✦ A SMALL CORNER FOR YOUR WORDS ✦</p>
+      <h1>Leave a little <em>something.</em></h1>
+      <p>This library is made of stories, but it can hold a few notes, too. Leave a hello, share a thought, or tell me honestly what could be better. You are welcome here.</p>
+    </section>
+
+    <section class="panel-grid">
+      <section class="panel" id="guestbook">
+        <div class="panel-heading"><span class="panel-icon">✧</span><div><p class="eyebrow">THE PUBLIC WALL</p><h2>The Little Guestbook</h2></div></div>
+        <p class="panel-copy">A note for the little constellation. Approved notes will appear here for other visitors to read.</p>
+        <form id="guestbookForm">
+          <label for="guestName">Your name <span>optional</span></label>
+          <input id="guestName" name="name" maxlength="48" placeholder="A name, a nickname, or leave it blank">
+          <label for="guestMessage">Your note</label>
+          <textarea id="guestMessage" name="message" rows="5" maxlength="1000" required placeholder="A hello, a thought, or a little stardust..."></textarea>
+          <div class="form-foot"><small id="guestCount">0 / 1000</small><button type="submit">Leave a note <span>↗</span></button></div>
+          <p class="form-status" id="guestStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="note-divider"><span>NOTES LEFT UNDER THE MOON</span></div>
+        <div id="guestNotes" class="notes-list" aria-live="polite"><p class="quiet">The guestbook is waiting for its first notes…</p></div>
+      </section>
+
+      <section class="panel letter-panel" id="letters">
+        <div class="panel-heading"><span class="panel-icon">☾</span><div><p class="eyebrow">A LETTER TO THE LIBRARIAN</p><h2>Letters to Aevielle</h2></div></div>
+        <p class="panel-copy">Something you'd rather keep private? Send feedback, a correction, a suggestion, or an honest review. Only the librarian can read these letters.</p>
+        <form id="feedbackForm">
+          <label for="feedbackName">Your name <span>optional</span></label>
+          <input id="feedbackName" name="name" maxlength="48" placeholder="Anonymous is perfectly okay">
+          <label for="feedbackType">What is this about?</label>
+          <select id="feedbackType" name="type"><option value="General feedback">General feedback</option><option value="Story review">Story review</option><option value="Correction">Correction</option><option value="Suggestion">Suggestion</option><option value="Website issue">Website issue</option></select>
+          <label for="feedbackStory">A particular story <span>optional</span></label>
+          <select id="feedbackStory" name="story"><option value="">Not about a specific story</option></select>
+          <label for="feedbackMessage">Your letter</label>
+          <textarea id="feedbackMessage" name="message" rows="6" maxlength="3000" required placeholder="Honest thoughts are welcome. You don't have to sugar-coat it."></textarea>
+          <div class="form-foot"><small id="feedbackCount">0 / 3000</small><button type="submit">Send privately <span>↗</span></button></div>
+          <p class="form-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy-note">♡ Private means private: these submissions are not displayed on the public page.</p>
+      </section>
+    </section>
+    <footer><a href="index.html">♡ Aevielle Library</a><span>Thank you for leaving a little light behind.</span><span>© <span id="year"></span></span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/guestbook.js" defer></script>
+</body>
+</html>
