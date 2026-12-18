@@ -1,20 +1,35 @@
-/* Aevielle — soft page entrance */
-@keyframes aeviellePageRise {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+/* Aevielle — scroll-aware reveal and gentle exit */
+.aevielle-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 680ms cubic-bezier(.2, .72, .25, 1),
+    transform 680ms cubic-bezier(.2, .72, .25, 1);
+  will-change: opacity, transform;
 }
 
-body.aevielle-page-enter {
-  animation: aeviellePageRise 720ms cubic-bezier(.2, .72, .25, 1) both;
+.aevielle-reveal.aevielle-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
-/* Respect visitors who prefer less motion. */
+.aevielle-reveal.aevielle-hidden {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* Keep interactive controls and focus states usable while elements animate. */
+.aevielle-reveal :focus-visible {
+  scroll-margin-block: 24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body.aevielle-page-enter {
-    animation: aeviellePageFade 180ms ease-out both;
-  }
-  @keyframes aeviellePageFade {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+  .aevielle-reveal,
+  .aevielle-reveal.aevielle-visible,
+  .aevielle-reveal.aevielle-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
   }
 }
