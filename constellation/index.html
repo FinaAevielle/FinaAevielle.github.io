@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d30">
+  <meta name="description" content="Wander through Aevielle's little constellation — projects, stories, memories, and quiet creations beneath the stars.">
+  <title>The Star Map — Aevielle</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon-home.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../assets/a-new-chapter.css">
+  <link rel="stylesheet" href="../assets/star-map.css">
+</head>
+<body class="star-map-page">
+  <div class="site-bg" aria-hidden="true"></div>
+  <canvas id="stardust" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="../">✧ AEVIELLE</a>
+      <a class="map-home" href="../">Return to the chapel ↗</a>
+    </div>
+  </header>
+
+  <main class="star-shell">
+    <section class="map-intro">
+      <p class="eyebrow">✧ A GUIDE TO OUR LITTLE UNIVERSE ✧</p>
+      <h1>The Star <em>Map.</em></h1>
+      <p>Every little light has a place and a story. Choose a star, follow its path, and wander through the corners of Aevielle.</p>
+      <span class="map-coordinates">CELESTIAL ATLAS · AEVIELLE / 001</span>
+    </section>
+
+    <section class="constellation-panel" aria-label="Interactive constellation map">
+      <div class="map-topline"><span>THE KNOWN CONSTELLATIONS</span><span><i></i> 6 STARS TO EXPLORE</span></div>
+      <div class="constellation" id="constellation">
+        <svg class="constellation-lines" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M155 155 L355 105 L505 245 L730 135 L845 325 L650 475 L385 485 L155 355 Z" />
+          <path d="M355 105 L385 485 M505 245 L845 325 M155 155 L155 355 M505 245 L650 475" />
+          <path class="line-faint" d="M155 155 L505 245 L650 475 M355 105 L730 135 L845 325" />
+        </svg>
+        <a class="star-node node-chapel" href="../#about" aria-label="Visit Behind the Chapel">
+          <span class="star-core">✧</span><span class="node-label"><b>The Chapel</b><small>Our beginning</small></span>
+        </a>
+        <a class="star-node node-workshop" href="../#projects" aria-label="Explore the Stardust Workshop">
+          <span class="star-core">✦</span><span class="node-label"><b>Stardust Workshop</b><small>Projects & creations</small></span>
+        </a>
+        <a class="star-node node-journal" href="../#journal" aria-label="Read the Journal">
+          <span class="star-core">✧</span><span class="node-label"><b>Little Journal</b><small>Pages from our journey</small></span>
+        </a>
+        <a class="star-node node-library" href="../library/" aria-label="Enter the Library">
+          <span class="star-core">✦</span><span class="node-label"><b>The Library</b><small>Stories & reading room</small></span>
+        </a>
+        <a class="star-node node-archive" href="../#beta-testing" aria-label="Visit the Worlds Beyond archive">
+          <span class="star-core">✧</span><span class="node-label"><b>Worlds Beyond</b><small>Beta testing archive</small></span>
+        </a>
+        <a class="star-node node-radio" href="../#music" aria-label="Listen to Midnight Radio">
+          <span class="star-core">☾</span><span class="node-label"><b>Midnight Radio</b><small>A melody for the evening</small></span>
+        </a>
+        <span class="map-dust dust-one" aria-hidden="true">✧</span>
+        <span class="map-dust dust-two" aria-hidden="true">·</span>
+        <span class="map-dust dust-three" aria-hidden="true">✦</span>
+        <span class="map-dust dust-four" aria-hidden="true">·</span>
+      </div>
+      <div class="map-footnote"><span>✧</span> The map will grow as new little worlds find their place.</div>
+    </section>
+
+    <section class="map-legend">
+      <div><span class="legend-mark">✧</span><p><b>Follow a light</b><small>Each star opens a real place in the website.</small></p></div>
+      <div><span class="legend-mark">☾</span><p><b>Take your time</b><small>There is no fixed path. Wander wherever curiosity leads.</small></p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><strong>✧ Aevielle ✧</strong><p>A little universe, still becoming.</p><p><a href="../">Return to the chapel</a></p></footer>
+  <script src="../assets/star-map.js" defer></script>
+</body>
+</html>
