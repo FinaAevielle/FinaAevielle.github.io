@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d30">
+  <meta name="description" content="The Written Stars — a quiet journal and a little place to leave words beneath Aevielle's sky.">
+  <title>The Written Stars — Aevielle</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon-home.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../assets/a-new-chapter.css">
+  <link rel="stylesheet" href="../assets/written-stars.css">
+</head>
+<body class="written-stars-page">
+  <div class="site-bg" aria-hidden="true"></div><canvas id="stardust" aria-hidden="true"></canvas>
+  <header class="site-header"><div class="shell nav"><a class="brand" href="../">✧ AEVIELLE</a><a class="map-home" href="../constellation/">Return to the Star Map ↗</a></div></header>
+  <main class="written-shell">
+    <section class="written-hero">
+      <p class="eyebrow">✧ CHAPTER III · THE WRITTEN STARS ✧</p>
+      <h1>Words that <em>find their way.</em></h1>
+      <p>Some thoughts are too small for a grand announcement, yet too precious to let drift away. This is a quiet place for little milestones, unfinished dreams, and words sent gently into the night.</p>
+      <div class="written-meta"><span>THE LITTLE JOURNAL</span><span>✧</span><span>LETTERS TO THE STARS</span></div>
+    </section>
+    <section class="journal-room" aria-labelledby="journal-heading">
+      <div class="room-heading"><div><p class="section-kicker">01 — Pages from the journey</p><h2 id="journal-heading">The Little Journal.</h2></div><span class="room-number">VOL. 001</span></div>
+      <div class="journal-pages">
+        <article class="journal-entry featured-entry"><span class="entry-date">THE FIRST LIGHT</span><span class="entry-mark">☾</span><h3>A little chapel beneath the stars</h3><p>Every home begins somewhere. Ours began as a quiet corner for code, game worlds, and small dreams — then slowly grew into a sanctuary with rooms of its own.</p><span class="entry-foot">Aevielle · The beginning</span></article>
+        <article class="journal-entry"><span class="entry-date">A NEW CHAPTER</span><span class="entry-mark">✧</span><h3>When the sky became a map</h3><p>Six little lights found their places in the sky. Each one leads to a different corner, and the constellation is still waiting for more stars.</p><span class="entry-foot">Aevielle · The Star Map</span></article>
+        <article class="journal-entry"><span class="entry-date">A WORK IN PROGRESS</span><span class="entry-mark">⌘</span><h3>Small things, made with care</h3><p>Projects are allowed to be unfinished. Every experiment, every repaired line, and every new idea is part of learning how to make something meaningful.</p><span class="entry-foot">Aevielle · The workshop</span></article>
+      </div>
+      <p class="journal-note">A journal of milestones and little memories. New pages will appear as the universe grows.</p>
+    </section>
+    <section class="letter-room" aria-labelledby="letter-heading">
+      <div class="room-heading"><div><p class="section-kicker">02 — A quiet place for your words</p><h2 id="letter-heading">Letters to the Stars.</h2></div><span class="room-number">OPEN DESK</span></div>
+      <div class="letter-layout">
+        <div class="letter-intro"><span class="letter-seal">✧</span><h3>Leave a thought with the night.</h3><p>Write a wish, a little promise, or a sentence you want to keep. Your letter stays in this browser unless you choose to copy it somewhere else.</p><p class="privacy-note">♡ Private draft · saved only on this device</p></div>
+        <form class="letter-form" id="letterForm">
+          <label for="letterName">A name to sign with <span>(optional)</span></label><input id="letterName" name="name" maxlength="40" placeholder="A wandering little star">
+          <label for="letterText">Your letter</label><textarea id="letterText" name="letter" maxlength="1200" rows="7" placeholder="Dear stars, ..."></textarea>
+          <div class="letter-actions"><span id="saveStatus" aria-live="polite">Your words will be kept here.</span><div><button class="letter-button quiet-button" type="button" id="clearLetter">Clear</button><button class="letter-button" type="button" id="copyLetter">Copy letter ✧</button></div></div>
+        </form>
+      </div>
+    </section>
+    <section class="closing-note"><span>☾</span><p>Not every little thing needs to become something grand.<br>Some words are lovely simply because they were written.</p><a href="../constellation/">Find another star ↗</a></section>
+  </main>
+  <footer class="site-footer"><strong>✧ Aevielle ✧</strong><p>May the words you leave here be gentle with you.</p><p><a href="../">Return to the chapel</a></p></footer>
+  <script src="../assets/star-map.js" defer></script><script src="../assets/written-stars.js" defer></script>
+</body></html>
