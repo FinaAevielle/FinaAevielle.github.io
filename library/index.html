@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d31">
+  <meta name="description" content="A little place where stories find their home. Welcome to Aevielle Library.">
+  <title>Aevielle Library — A little place for stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/library.css">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">✧</span><span>AEVIELLE <small>LIBRARY</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">← Personal corner</a>
+      <a href="#collection">The collection</a>
+      <a href="#about-library">About</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">✦ A QUIET PLACE BETWEEN THE STARS ✦</p>
+        <h1>A little place<br>where stories <em>find their home.</em></h1>
+        <p class="hero-description">A small collection of worlds, memories, and words — carefully kept between the pages.</p>
+        <a class="primary-link" href="#collection">Wander through the shelves <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="An illustrated open book beneath a crescent moon">
+        <div class="moon"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="book-illustration"><div class="book-left"></div><div class="book-right"></div><div class="book-spine"></div></div>
+        <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">·</span>
+      </div>
+      <div class="hero-footnote"><span>EST. UNDER THE MOONLIGHT</span><span>VOL. 01 · AEVIELLE'S ARCHIVE</span></div>
+    </section>
+
+    <section class="collection-section" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE SHELVES</p><h2>Stories to keep close.</h2></div>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Find a story..." autocomplete="off"></label>
+      </div>
+      <div class="filter-row" id="filters" aria-label="Filter stories">
+        <button class="filter-chip active" data-filter="all" type="button">All stories</button>
+        <button class="filter-chip" data-filter="Fantasy" type="button">Fantasy</button>
+        <button class="filter-chip" data-filter="Romance" type="button">Romance</button>
+        <button class="filter-chip" data-filter="Slice of Life" type="button">Slice of life</button>
+        <button class="filter-chip" data-filter="Other" type="button">Other</button>
+      </div>
+      <div class="book-grid" id="bookGrid" aria-live="polite">
+        <div class="loading-card">Opening the shelves… <span>✧</span></div>
+      </div>
+      <p class="collection-note">Every story is a little universe. Take your time finding the one that feels like yours. ♡</p>
+    </section>
+
+    <section class="about-library" id="about-library">
+      <div class="about-symbol">☾</div>
+      <div><p class="eyebrow">A NOTE FROM THE LIBRARIAN</p><h2>Somewhere safe for the words.</h2>
+        <p>This library is a home for stories written by Aevielle. Some are still growing, some are waiting for their first page, and some may stay here for a very long time.</p>
+      </div>
+    </section>
+    <footer><a href="../index.html">♡ Aevielle</a><span>Made of moonlight, paper, and patience.</span><span>© <span id="year"></span></span></footer>
+  </main>
+  <script src="js/library.js" defer></script>
+</body>
+</html>
