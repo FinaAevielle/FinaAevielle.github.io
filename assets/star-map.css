@@ -1,4 +1,7 @@
 :root{--map-glow:rgba(184,214,230,.28)}
+/* The atlas header belongs to the page flow; it should not hover while scrolling. */
+.star-map-page .site-header{position:relative;top:auto;z-index:1}
+.star-map-page .site-header.scrolled{background:transparent;backdrop-filter:none;border-color:transparent}
 .star-map-page{min-height:100vh}
 .map-home{font-size:.78rem;color:var(--ice);border:1px solid var(--line);padding:9px 16px;border-radius:99px}
 .star-shell{width:min(1120px,calc(100% - 40px));margin:0 auto}
@@ -20,7 +23,7 @@
 .star-core{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;color:#e5f2f8;font-size:1.4rem;background:radial-gradient(circle,rgba(211,234,245,.3),rgba(116,159,187,.08) 65%,transparent 70%);text-shadow:0 0 18px #b8d6e6;filter:drop-shadow(0 0 9px var(--map-glow));transition:transform .3s}
 .star-node:hover .star-core{transform:scale(1.2) rotate(12deg)}
 .node-label{display:grid;gap:2px;text-align:left}.node-label b{font:500 1.15rem var(--serif);color:#e2edf3;white-space:nowrap}.node-label small{font-size:.64rem;color:#9db1c1;white-space:nowrap}
-.node-chapel{left:15.5%;top:25%}.node-workshop{left:35.5%;top:17%}.node-journal{left:50.5%;top:39%}.node-library{left:73%;top:22%}.node-archive{left:84.5%;top:53%}.node-radio{left:65%;top:77%}.node-written{left:24.5%;top:81%}
+.node-chapel{left:15.5%;top:25%}.node-workshop{left:35.5%;top:17%}.node-journal{left:50.5%;top:39%}.node-library{left:73%;top:22%}.node-archive{left:84.5%;top:53%}.node-radio{left:65%;top:77%}.node-written{left:29%;top:83%}
 .map-dust{position:absolute;color:#c7dce8;opacity:.65;pointer-events:none}.dust-one{left:26%;top:55%;font-size:1.1rem}.dust-two{left:59%;top:17%;font-size:2rem}.dust-three{left:91%;top:18%;font-size:.8rem}.dust-four{left:43%;top:83%;font-size:1.8rem}
 .map-footnote{display:flex;align-items:center;justify-content:center;gap:10px;padding:17px;color:#91a8ba;font:italic 1rem var(--serif);border-top:1px solid var(--line)}.map-footnote span{color:var(--gold)}
 .map-legend{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:25px 5px 70px}.map-legend>div{display:flex;align-items:center;gap:14px;padding:17px 19px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025)}.legend-mark{font-size:1.5rem;color:var(--ice)}.map-legend p{display:grid;gap:3px;margin:0}.map-legend b{font:500 1.15rem var(--serif);color:#dceaf2}.map-legend small{font-size:.72rem;color:#9fb1c0}

@@ -1,4 +1,8 @@
 (() => {
+  const starNodes = document.querySelectorAll(".constellation .star-node");
+  const starCount = document.getElementById("star-count");
+  if (starCount) starCount.textContent = String(starNodes.length);
+
   const canvas = document.getElementById("stardust");
   const ctx = canvas?.getContext("2d");
   if (!canvas || !ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
