@@ -1,0 +1,20 @@
+/* Aevielle — soft page entrance */
+@keyframes aeviellePageRise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+body.aevielle-page-enter {
+  animation: aeviellePageRise 720ms cubic-bezier(.2, .72, .25, 1) both;
+}
+
+/* Respect visitors who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  body.aevielle-page-enter {
+    animation: aeviellePageFade 180ms ease-out both;
+  }
+  @keyframes aeviellePageFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
