@@ -31,6 +31,19 @@
     <div class="reader-navigation"><button id="previousButton" class="nav-button" type="button">← Previous</button><div class="progress-wrap"><div class="progress-track"><span id="progressFill"></span></div><span id="progressText">0%</span></div><button id="nextButton" class="nav-button" type="button">Next →</button></div>
     <p class="reader-hint">Use the arrows on your keyboard, swipe the pages, or take your time. ♡</p>
   </main>
+  <div class="chapter-transition" id="chapterTransition" aria-hidden="true">
+    <div class="transition-book" id="transitionBook">
+      <div class="transition-cover">
+        <span class="cover-ornament">✧ &nbsp; ☾ &nbsp; ✧</span>
+        <span class="cover-author" id="transitionAuthor">A E V I E L L E</span>
+        <span class="cover-title" id="transitionTitle">The Little Things We Keep</span>
+        <span class="cover-divider">✦ ───────── ✦</span>
+        <span class="cover-chapter" id="transitionChapter">CHAPTER 02</span>
+        <span class="cover-subtitle" id="transitionSubtitle">A new chapter begins</span>
+        <span class="cover-bottom">A STORY TO KEEP CLOSE</span>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop" id="tocBackdrop" hidden><section class="toc-modal" role="dialog" aria-modal="true" aria-labelledby="tocTitle"><div class="modal-heading"><div><p class="eyebrow">BETWEEN THE COVERS</p><h2 id="tocTitle">Contents</h2></div><button id="closeToc" class="tool-button" type="button" aria-label="Close contents">×</button></div><div id="tocList" class="toc-list"></div></section></div>
   <script src="js/reader.js?v=7" defer></script>
   <script src="../page-motion.js?v=7"></script>
