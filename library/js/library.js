@@ -7,7 +7,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
 function coverMarkup(book){
   if(book.classified){
-    return '<div class="cover classified-cover" role="img" aria-label="Sealed classified archive for Fina"><div class="classified-blur" aria-hidden="true"><span>THE LITTLE THINGS WE KEEP</span><span>PRIVATE RECORDS · RESTRICTED</span><span>ARCHIVE 01</span></div><span class="classified-chain classified-chain-one" aria-hidden="true"></span><span class="classified-chain classified-chain-two" aria-hidden="true"></span><span class="classified-lock" aria-hidden="true">▣</span><div class="classified-stamp">CLASSIFIED CONTENT : FINA</div><span class="classified-corner">SEALED FILE</span></div>';
+    return '<div class="cover classified-cover" role="img" aria-label="Sealed classified archive for Fina"><div class="classified-blur" aria-hidden="true"><span>THE LITTLE THINGS WE KEEP</span><span>PRIVATE RECORDS · RESTRICTED</span><span>ARCHIVE 01</span></div><span class="classified-chain classified-chain-one" aria-hidden="true"></span><span class="classified-chain classified-chain-two" aria-hidden="true"></span><span class="classified-lock" aria-hidden="true"></span><div class="classified-stamp">CLASSIFIED CONTENT : FINA</div><span class="classified-corner">SEALED FILE</span></div>';
   }
   const tone=["rose","navy","sage"].includes(book.coverTone)?book.coverTone:"";
   return '<div class="cover '+tone+'"><span class="cover-moon">☾</span><div><div class="cover-title">'+escapeHTML(book.title)+'</div><div class="cover-subtitle">'+escapeHTML(book.coverLine||"A STORY BY AEVIELLE")+'</div></div></div>';
