@@ -239,21 +239,33 @@ function turn(direction){
   spread.classList.add(direction>0?"turn-next":"turn-prev");
   setTimeout(()=>{pageIndex=next;render();spread.classList.remove("turn-next","turn-prev");turning=false;},560);
 }
-function renderTOC(){
+async function renderTOC(){
   const list=document.getElementById("tocList");
-  list.innerHTML=book.chapters.map((chapter,index)=>{
+  list.innerHTML='<p class="toc-loading">Finding the books on this shelf…</p>';
+  let shelf=[];
+  try{
+    const response=await fetch("data/books.json?v=1",{cache:"no-store"});
+    if(!response.ok)throw new Error("Shelf unavailable");
+    const data=await response.json();
+    shelf=(data.books||[]).filter(item=>!item.classified);
+  }catch(error){shelf=[];}
+  const bookItems=shelf.map(item=>'<button class="toc-item toc-book-item '+(item.id===bookId?"is-current":"")+'" type="button" data-book="'+escapeHTML(item.id)+'"><span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.genre||"")+'</small></span><small>'+(item.id===bookId?"Currently reading":"Open ↗")+'</small></button>').join("");
+  const chapterItems=book.chapters.map((chapter,index)=>{
     const parts=chapter.parts||[{title:chapter.title,paragraphs:chapter.paragraphs||[]}];
-    return '<div class="toc-chapter"><div class="toc-chapter-title">'+String(index+1).padStart(2,"0")+' · '+escapeHTML(chapter.title)+'</div>'+parts.map((part,partIndex)=>'<button class="toc-item toc-part-item" type="button" data-chapter="'+index+'" data-part="'+partIndex+'"><span>'+escapeHTML(part.title)+'</span><small>Open ↗</small></button>').join("")+'</div>';
+    return '<div class="toc-chapter"><div class="toc-chapter-title">'+String(index+1).padStart(2,"0")+' · '+escapeHTML(chapter.title)+'</div>'+parts.map((part,partIndex)=>'<button class="toc-item toc-part-item" type="button" data-chapter="'+index+'" data-part="'+partIndex+'"><span>'+escapeHTML(part.title)+'</span><small>Go to part ↗</small></button>').join("")+'</div>';
   }).join("");
-  list.querySelectorAll("button").forEach(button=>button.addEventListener("click",async()=>{
+  list.innerHTML='<div class="toc-section-heading">CHOOSE A BOOK</div>'+bookItems+'<div class="toc-section-heading toc-chapters-heading">IN THIS BOOK</div>'+chapterItems;
+  list.querySelectorAll("[data-book]").forEach(button=>button.addEventListener("click",()=>{
+    const targetBookId=button.dataset.book;
+    if(targetBookId===bookId){tocBackdrop.hidden=true;return;}
+    transitionToBook(targetBookId);
+  }));
+  list.querySelectorAll("[data-chapter]").forEach(button=>button.addEventListener("click",()=>{
     const index=Number(button.dataset.chapter),part=Number(button.dataset.part);
     const target=pages.findIndex(page=>page.chapterIndex===index&&page.partIndex===part);
-    const selectedBook=bookId;
-    if(target>=0){
-      tocBackdrop.hidden=true;
-      if(selectedBook!==bookId)return;
-      if(target!==pageIndex){turning=true;await transitionToChapter(target,target>pageIndex?1:-1);}
-    }
+    if(target<0)return;
+    tocBackdrop.hidden=true;
+    if(target!==pageIndex)transitionToChapter(target,target>pageIndex?1:-1);
   }));
 }
 previousButton.addEventListener("click",()=>turn(-1));
