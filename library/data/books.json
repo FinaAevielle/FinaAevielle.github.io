@@ -17,6 +17,16 @@
       "coverLine": "A STORY BY AEVIELLE",
       "coverTone": "navy",
       "status": "Ongoing · Chapter 01"
+    },
+    {
+      "id": "classified-content-fina",
+      "title": "Classified Content : Fina",
+      "genre": "Other",
+      "description": "A sealed private archive. Its contents are restricted and are not part of the public reading collection.",
+      "coverLine": "CLASSIFIED CONTENT : FINA",
+      "coverTone": "lavender",
+      "status": "Sealed · Restricted",
+      "classified": true
     }
   ]
 }
