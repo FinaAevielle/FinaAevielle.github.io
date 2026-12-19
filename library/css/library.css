@@ -48,3 +48,11 @@
 /* Soft floating title and inset frame for the classified artwork */
 .classified-stamp{position:absolute;z-index:3;left:50%;bottom:19px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 42px);padding:5px 10px;border:1px solid rgba(242,225,255,.55);border-radius:3px;background:rgba(27,19,39,.48);backdrop-filter:blur(5px);color:#f4e9ff;font:600 .48rem var(--sans);letter-spacing:1.65px;text-align:center;text-shadow:0 1px 5px #171020aa;box-shadow:0 2px 12px #170d2580;pointer-events:none}
 @media(max-width:520px){.classified-stamp{bottom:16px;font-size:.39rem;letter-spacing:1.1px;padding:4px 7px}}
+
+
+/* Classified artwork remains a blurred, non-interactive teaser */
+.classified-cover{cursor:default;pointer-events:none}
+.classified-cover img{filter:blur(6px) brightness(.78) saturate(.82);transform:scale(1.08);transition:none}
+.classified-cover:hover img,.classified-cover:focus-visible img{filter:blur(6px) brightness(.78) saturate(.82);transform:scale(1.08)}
+.classified-cover:focus-visible{outline:none}
+.classified-lightbox,.classified-lightbox-close{display:none}
