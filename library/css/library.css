@@ -81,3 +81,13 @@
 .ltc-title em{font-style:italic;color:#e3c9ec;text-shadow:0 0 9px #d8b5e899}
 .ltc-byline{position:relative;z-index:6;margin-top:7px;color:#e8d4aa;font:600 .39rem var(--sans);letter-spacing:2px;text-shadow:0 1px 4px #090d19}
 .ltc-bottom-star{position:absolute;bottom:13px;z-index:6;color:#e8d2a5;font:.65rem var(--serif);letter-spacing:4px}
+
+
+/* Use the approved uploaded artwork as the cover's main illustration. */
+.little-things-cover{position:relative;padding:0;justify-content:flex-end;background:#171b30}
+.little-things-cover .ltc-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.little-things-cover:before{z-index:4}
+.little-things-cover:after{z-index:4}
+.ltc-stars,.ltc-library-mark,.ltc-title,.ltc-byline,.ltc-bottom-star{z-index:5}
+.ltc-title{margin:0 10px 30px;padding:5px 3px;background:linear-gradient(90deg,transparent,#11101dbb 18%,#11101dbb 82%,transparent);font-size:clamp(.95rem,1.8vw,1.22rem)}
+.ltc-byline{margin-top:-24px;margin-bottom:20px}
