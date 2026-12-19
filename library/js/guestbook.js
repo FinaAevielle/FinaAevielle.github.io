@@ -61,11 +61,46 @@
       $("guestNotes").innerHTML = '<p class="quiet">No notes just yet. Yours could be the first little light. ♡</p>';
       return;
     }
-    $("guestNotes").innerHTML = data.map(note =>
-      '<article class="note-card"><p>' + escapeHTML(note.message) +
-      '</p><footer><span>' + escapeHTML(note.display_name || "Anonymous") +
-      '</span><time>' + escapeHTML(prettyDate(note.created_at)) + '</time></footer></article>'
-    ).join("");
+    $("guestNotes").innerHTML =
+      '<div class="notes-carousel" aria-label="Approved guestbook notes">' +
+        '<div class="notes-carousel-top">' +
+          '<span class="notes-page" id="notesPage" aria-live="polite">1 / 1</span>' +
+          '<div class="notes-controls">' +
+            '<button type="button" class="notes-arrow" id="notesPrev" aria-label="Previous notes" disabled>←</button>' +
+            '<button type="button" class="notes-arrow" id="notesNext" aria-label="Next notes">→</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="notes-viewport" id="notesViewport" tabindex="0" aria-label="Swipe or use arrow keys to browse notes">' +
+          '<div class="notes-track">' + data.map(note =>
+            '<article class="note-card"><p>' + escapeHTML(note.message) +
+            '</p><footer><span>' + escapeHTML(note.display_name || "Anonymous") +
+            '</span><time>' + escapeHTML(prettyDate(note.created_at)) + '</time></footer></article>'
+          ).join("") + '</div>' +
+        '</div>' +
+      '</div>';
+    setupNotesCarousel();
+  }
+
+  function setupNotesCarousel() {
+    const viewport = $("notesViewport");
+    const previous = $("notesPrev");
+    const next = $("notesNext");
+    const page = $("notesPage");
+    if (!viewport || !previous || !next || !page) return;
+
+    const update = () => {
+      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      const current = maxScroll ? Math.round(viewport.scrollLeft / viewport.clientWidth) + 1 : 1;
+      const total = maxScroll ? Math.ceil(viewport.scrollWidth / viewport.clientWidth) : 1;
+      page.textContent = current + " / " + total;
+      previous.disabled = viewport.scrollLeft <= 2;
+      next.disabled = viewport.scrollLeft >= maxScroll - 2;
+    };
+    previous.addEventListener("click", () => viewport.scrollBy({ left: -viewport.clientWidth, behavior: "smooth" }));
+    next.addEventListener("click", () => viewport.scrollBy({ left: viewport.clientWidth, behavior: "smooth" }));
+    viewport.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   // A database insert can succeed even when the browser never receives its response.
