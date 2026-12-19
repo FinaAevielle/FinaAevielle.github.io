@@ -85,27 +85,80 @@ function pageHTML(page,number){
   if(!page)return "";
   return (page.opening?'<p class="chapter-kicker">CHAPTER '+String(page.chapterIndex+1).padStart(2,"0")+' · '+escapeHTML(page.partLabel||"")+'</p><h2>'+escapeHTML(page.chapter)+'</h2>':"")+page.html;
 }
+function chapterEndIndex(chapterIndex){
+  for(let i=pages.length-1;i>=0;i--)if(pages[i].chapterIndex===chapterIndex)return i;
+  return -1;
+}
+function nextChapterStart(chapterIndex){
+  return pages.findIndex(page=>page.chapterIndex>chapterIndex);
+}
 function render(){
   const mobile=isMobile();
   const left=mobile?null:pages[pageIndex];
-  const right=pages[mobile?pageIndex:pageIndex+1];
+  const candidate=pages[mobile?pageIndex:pageIndex+1];
+  const right=candidate&&(!left||candidate.chapterIndex===left.chapterIndex)?candidate:null;
   leftPage.innerHTML=left?pageHTML(left,pageIndex+1):"";
-  rightPage.innerHTML=right?pageHTML(right,mobile?pageIndex+1:pageIndex+2):'<div class="page-inner"><p>The End.</p></div>';
+  rightPage.innerHTML=right?pageHTML(right,mobile?pageIndex+1:pageIndex+2):'<div class="page-inner"><p></p></div>';
   document.getElementById("leftNumber").textContent=left?String(pageIndex+1):"";
   document.getElementById("rightNumber").textContent=right?String(mobile?pageIndex+1:pageIndex+2):"";
   const progress=Math.min(100,Math.round((pageIndex+1)/pages.length*100));
   document.getElementById("progressFill").style.width=progress+"%";
   document.getElementById("progressText").textContent=progress+"%";
   previousButton.disabled=pageIndex<=0;
-  nextButton.disabled=pageIndex>=(pages.length-(mobile?1:2));
+  const step=mobile?1:2;
+  const end=left?chapterEndIndex(left.chapterIndex):-1;
+  const chapterNext=left?nextChapterStart(left.chapterIndex):-1;
+  const atChapterEnd=left&&pageIndex+step>end;
+  nextButton.textContent=atChapterEnd?(chapterNext>=0?"END":"THE END"):"Next →";
+  nextButton.disabled=!left||(atChapterEnd&&chapterNext<0);
   localStorage.setItem(progressKey,String(pageIndex));
   document.querySelectorAll(".page-inner").forEach(el=>el.style.fontSize=fontSize+"px");
+}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function transitionToChapter(targetIndex){
+  if(turning||targetIndex<0)return;
+  turning=true;
+  const target=pages[targetIndex];
+  const overlay=document.getElementById("chapterTransition");
+  const cover=document.getElementById("transitionBook");
+  document.getElementById("transitionTitle").textContent=book.title;
+  document.getElementById("transitionChapter").textContent="CHAPTER "+String(target.chapterIndex+1).padStart(2,"0");
+  document.getElementById("transitionSubtitle").textContent=target.chapter;
+  overlay.classList.add("is-visible","book-closing");
+  cover.classList.remove("book-opening","cover-slide-out","cover-slide-in");
+  await wait(850);
+  overlay.classList.remove("book-closing");
+  cover.classList.add("cover-slide-out");
+  await wait(650);
+  document.getElementById("transitionChapter").textContent="CHAPTER "+String(target.chapterIndex+1).padStart(2,"0");
+  cover.classList.remove("cover-slide-out");
+  cover.classList.add("cover-slide-in");
+  await wait(700);
+  cover.classList.remove("cover-slide-in");
+  cover.classList.add("book-opening");
+  await wait(850);
+  pageIndex=targetIndex;
+  render();
+  overlay.classList.remove("is-visible","book-closing");
+  cover.classList.remove("book-opening");
+  turning=false;
 }
 function turn(direction){
   if(turning)return;
   const step=isMobile()?1:2;
   const next=pageIndex+(direction*step);
   if(next<0||next>=pages.length)return;
+  if(direction>0){
+    const current=pages[pageIndex];
+    const end=chapterEndIndex(current.chapterIndex);
+    if(next>end){
+      const target=nextChapterStart(current.chapterIndex);
+      if(target>=0){transitionToChapter(target);return;}
+      return;
+    }
+  }else if(pages[next].chapterIndex!==pages[pageIndex].chapterIndex){
+    pageIndex=next;render();return;
+  }
   turning=true;
   spread.classList.remove("turn-next","turn-prev");
   void spread.offsetWidth;
