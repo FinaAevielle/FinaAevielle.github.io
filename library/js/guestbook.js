@@ -68,52 +68,86 @@
     ).join("");
   }
 
+  // A database insert can succeed even when the browser never receives its response.
+  // Bound the waiting state so visitors are never left on "Sending..." indefinitely.
+  function withTimeout(request, milliseconds = 20000) {
+    let timer;
+    return Promise.race([
+      Promise.resolve(request),
+      new Promise((_, reject) => {
+        timer = window.setTimeout(() => reject(new Error("REQUEST_TIMEOUT")), milliseconds);
+      })
+    ]).finally(() => window.clearTimeout(timer));
+  }
+
   $("guestbookForm").addEventListener("submit", async event => {
     event.preventDefault();
     if (!client) return;
-    const button = event.currentTarget.querySelector("button");
+    const form = event.currentTarget;
+    const button = form.querySelector("button");
     const message = $("guestMessage").value.trim();
     if (!message) return setStatus("guestStatus", "Please write a little note first.", true);
+
     button.disabled = true;
     setStatus("guestStatus", "Sending your note…");
     const displayName = $("guestName").value.trim() || "Anonymous";
-    const { error } = await client.from("guestbook_notes").insert({
-      display_name: displayName,
-      message,
-      status: "pending"
-    });
-    button.disabled = false;
-    if (error) {
-      setStatus("guestStatus", "Your note could not be sent. Please try again in a little while.", true);
-      return;
+
+    try {
+      const { error } = await withTimeout(client.from("guestbook_notes").insert({
+        display_name: displayName,
+        message,
+        status: "pending"
+      }));
+      if (error) throw error;
+
+      form.reset();
+      $("guestCount").textContent = "0 / 1000";
+      setStatus("guestStatus", "Your note has arrived safely. It will appear after the librarian approves it. Thank you. ♡");
+    } catch (error) {
+      console.error("Guestbook submission failed:", error);
+      if (error?.message === "REQUEST_TIMEOUT") {
+        setStatus("guestStatus", "We couldn't confirm the response in time. Your note may already have arrived, so please wait before trying again. ♡", true);
+      } else {
+        setStatus("guestStatus", "Your note could not be confirmed. Please try again in a little while.", true);
+      }
+    } finally {
+      button.disabled = false;
     }
-    event.currentTarget.reset();
-    $("guestCount").textContent = "0 / 1000";
-    setStatus("guestStatus", "Your note has arrived safely. It will appear after the librarian approves it. Thank you. ♡");
   });
 
   $("feedbackForm").addEventListener("submit", async event => {
     event.preventDefault();
     if (!client) return;
-    const button = event.currentTarget.querySelector("button");
+    const form = event.currentTarget;
+    const button = form.querySelector("button");
     const message = $("feedbackMessage").value.trim();
     if (!message) return setStatus("feedbackStatus", "Please write your letter first.", true);
+
     button.disabled = true;
     setStatus("feedbackStatus", "Sending your private letter…");
-    const { error } = await client.from("private_feedback").insert({
-      display_name: $("feedbackName").value.trim() || "Anonymous",
-      category: $("feedbackType").value,
-      story_title: $("feedbackStory").value || null,
-      message
-    });
-    button.disabled = false;
-    if (error) {
-      setStatus("feedbackStatus", "Your letter could not be sent. Please try again in a little while.", true);
-      return;
+
+    try {
+      const { error } = await withTimeout(client.from("private_feedback").insert({
+        display_name: $("feedbackName").value.trim() || "Anonymous",
+        category: $("feedbackType").value,
+        story_title: $("feedbackStory").value || null,
+        message
+      }));
+      if (error) throw error;
+
+      form.reset();
+      $("feedbackCount").textContent = "0 / 3000";
+      setStatus("feedbackStatus", "Your letter has been delivered privately. Thank you for trusting me with it. ♡");
+    } catch (error) {
+      console.error("Private feedback submission failed:", error);
+      if (error?.message === "REQUEST_TIMEOUT") {
+        setStatus("feedbackStatus", "We couldn't confirm the response in time. Your letter may already have arrived, so please wait before trying again. ♡", true);
+      } else {
+        setStatus("feedbackStatus", "Your letter could not be confirmed. Please try again in a little while.", true);
+      }
+    } finally {
+      button.disabled = false;
     }
-    event.currentTarget.reset();
-    $("feedbackCount").textContent = "0 / 3000";
-    setStatus("feedbackStatus", "Your letter has been delivered privately. Thank you for trusting me with it. ♡");
   });
 
   loadStories();
