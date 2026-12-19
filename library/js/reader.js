@@ -115,26 +115,22 @@ function render(){
   document.querySelectorAll(".page-inner").forEach(el=>el.style.fontSize=fontSize+"px");
 }
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function transitionToChapter(targetIndex){
+async function transitionToChapter(targetIndex,direction=1){
   if(turning||targetIndex<0)return;
   turning=true;
-  const target=pages[targetIndex];
   const overlay=document.getElementById("chapterTransition");
   const cover=document.getElementById("transitionBook");
   document.getElementById("transitionTitle").textContent=book.title;
-  document.getElementById("transitionChapter").textContent="CHAPTER "+String(target.chapterIndex+1).padStart(2,"0");
-  document.getElementById("transitionSubtitle").textContent=target.chapter;
   overlay.classList.add("is-visible","book-closing");
   cover.classList.remove("book-opening","cover-slide-out","cover-slide-in");
   await wait(850);
   overlay.classList.remove("book-closing");
-  cover.classList.add("cover-slide-out");
+  cover.classList.add(direction>0?"cover-slide-out":"cover-slide-out-reverse");
   await wait(650);
-  document.getElementById("transitionChapter").textContent="CHAPTER "+String(target.chapterIndex+1).padStart(2,"0");
-  cover.classList.remove("cover-slide-out");
-  cover.classList.add("cover-slide-in");
+  cover.classList.remove("cover-slide-out","cover-slide-out-reverse");
+  cover.classList.add(direction>0?"cover-slide-in":"cover-slide-in-reverse");
   await wait(700);
-  cover.classList.remove("cover-slide-in");
+  cover.classList.remove("cover-slide-in","cover-slide-in-reverse");
   cover.classList.add("book-opening");
   await wait(850);
   pageIndex=targetIndex;
@@ -142,6 +138,11 @@ async function transitionToChapter(targetIndex){
   overlay.classList.remove("is-visible","book-closing");
   cover.classList.remove("book-opening");
   turning=false;
+}
+function previousChapterEnd(chapterIndex){
+  let end=-1;
+  for(let i=0;i<pages.length;i++)if(pages[i].chapterIndex<chapterIndex)end=i;
+  return end;
 }
 function turn(direction){
   if(turning)return;
@@ -153,11 +154,17 @@ function turn(direction){
     const end=chapterEndIndex(current.chapterIndex);
     if(next>end){
       const target=nextChapterStart(current.chapterIndex);
-      if(target>=0){transitionToChapter(target);return;}
+      if(target>=0){transitionToChapter(target,1);return;}
       return;
     }
-  }else if(pages[next].chapterIndex!==pages[pageIndex].chapterIndex){
-    pageIndex=next;render();return;
+  }else{
+    const current=pages[pageIndex];
+    const previousEnd=previousChapterEnd(current.chapterIndex);
+    if(previousEnd>=0&&next<0||previousEnd>=0&&pages[next].chapterIndex!==current.chapterIndex){
+      const target=isMobile()?previousEnd:Math.max(0,previousEnd-1);
+      transitionToChapter(target,-1);
+      return;
+    }
   }
   turning=true;
   spread.classList.remove("turn-next","turn-prev");
