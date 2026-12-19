@@ -10,13 +10,13 @@ let book=null,pages=[],pageIndex=0,fontSize=15,turning=false;
 const progressKey="aevielle-library-progress-"+bookId;
 const isMobile=()=>window.matchMedia("(max-width: 650px)").matches;
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function makePages(chapter,measure){
+function makePages(chapter,part,measure){
   const result=[];
-  const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+'</p><h2>'+escapeHTML(chapter.title)+'</h2>';
+  const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+' · '+escapeHTML(part.label)+'</p><h2>'+escapeHTML(chapter.title)+'</h2><h3 class="part-title">'+escapeHTML(part.title)+'</h3>';
   let blocks=[],opening=true;
   const fits=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
-  const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,opening});blocks=[];opening=false;};
-  (chapter.paragraphs||[]).forEach(paragraph=>{
+  const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,partIndex:part.index,partTitle:part.title,partLabel:part.label,opening});blocks=[];opening=false;};
+  (part.paragraphs||[]).forEach(paragraph=>{
     const words=String(paragraph).trim().split(/\s+/).filter(Boolean);
     if(!words.length)return;
     let current=[];
@@ -27,34 +27,28 @@ function makePages(chapter,measure){
         blocks.pop();
         if(blocks.length)savePage();
         blocks.push("<p>"+escapeHTML(word)+"</p>");
-        if(fits())current=[word];
-        else{savePage();current=[];}
+        if(fits())current=[word];else{savePage();current=[];}
         return;
       }
       const candidate=current.concat(word);
       blocks[blocks.length-1]="<p>"+escapeHTML(candidate.join(" "))+"</p>";
       if(fits()){current=candidate;return;}
-      const carryCount=Math.min(3,current.length);
-      const carry=current.slice(-carryCount);
-      const keep=current.slice(0,-carryCount);
-      if(keep.length)blocks[blocks.length-1]="<p>"+escapeHTML(keep.join(" "))+"</p>";
-      else blocks.pop();
-      if(blocks.length)savePage();
-      else if(opening)savePage();
+      const carryCount=Math.min(3,current.length),carry=current.slice(-carryCount),keep=current.slice(0,-carryCount);
+      if(keep.length)blocks[blocks.length-1]="<p>"+escapeHTML(keep.join(" "))+"</p>";else blocks.pop();
+      if(blocks.length)savePage();else if(opening)savePage();
       current=carry.concat(word);
       blocks.push('<p class="continued">'+escapeHTML(current.join(" "))+"</p>");
       if(!fits()){
         const first=current.shift();
         blocks[blocks.length-1]='<p class="continued">'+escapeHTML(current.join(" "))+"</p>";
         if(!current.length)blocks.pop();
-        savePage();
-        current=first?[first]:[];
+        savePage();current=first?[first]:[];
         if(current.length)blocks.push('<p class="continued">'+escapeHTML(first)+"</p>");
       }
     });
   });
   if(opening||blocks.length)savePage();
-  if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,opening:true});
+  if(!result.length)result.push({html:"<p>This part is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,partIndex:part.index,partTitle:part.title,partLabel:part.label,opening:true});
   return result;
 }
 function buildPages(){
@@ -74,7 +68,12 @@ function buildPages(){
   document.body.appendChild(measure);
   book.chapters.forEach((chapter,index)=>{
     chapter.index=index;
-    pages.push(...makePages(chapter,measure));
+    const parts=chapter.parts||[{title:chapter.title,paragraphs:chapter.paragraphs||[]}];
+    parts.forEach((part,partIndex)=>{
+      part.index=partIndex;
+      part.label="PART "+["I","II","III","IV","V","VI"][partIndex];
+      pages.push(...makePages(chapter,part,measure));
+    });
   });
   measure.remove();
   if(!pages.length)pages=[{html:"<p>This book is waiting for its first chapter. ♡</p>",chapter:"A beginning",chapterIndex:0,opening:true}];
@@ -84,7 +83,7 @@ function buildPages(){
 }
 function pageHTML(page,number){
   if(!page)return "";
-  return (page.opening?'<p class="chapter-kicker">CHAPTER '+String(page.chapterIndex+1).padStart(2,"0")+'</p><h2>'+escapeHTML(page.chapter)+'</h2>':"")+page.html;
+  return (page.opening?'<p class="chapter-kicker">CHAPTER '+String(page.chapterIndex+1).padStart(2,"0")+' · '+escapeHTML(page.partLabel||"")+'</p><h2>'+escapeHTML(page.chapter)+'</h2><h3 class="part-title">'+escapeHTML(page.partTitle||"")+'</h3>':"")+page.html;
 }
 function render(){
   const mobile=isMobile();
@@ -115,10 +114,13 @@ function turn(direction){
 }
 function renderTOC(){
   const list=document.getElementById("tocList");
-  list.innerHTML=book.chapters.map((chapter,index)=>'<button class="toc-item" type="button" data-chapter="'+index+'"><span>'+String(index+1).padStart(2,"0")+' · '+escapeHTML(chapter.title)+'</span><small>Open ↗</small></button>').join("");
+  list.innerHTML=book.chapters.map((chapter,index)=>{
+    const parts=chapter.parts||[{title:chapter.title,paragraphs:chapter.paragraphs||[]}];
+    return '<div class="toc-chapter"><div class="toc-chapter-title">'+String(index+1).padStart(2,"0")+' · '+escapeHTML(chapter.title)+'</div>'+parts.map((part,partIndex)=>'<button class="toc-item toc-part-item" type="button" data-chapter="'+index+'" data-part="'+partIndex+'"><span>'+escapeHTML(part.title)+'</span><small>Open ↗</small></button>').join("")+'</div>';
+  }).join("");
   list.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{
-    const index=Number(button.dataset.chapter);
-    const target=pages.findIndex(page=>page.chapterIndex===index);
+    const index=Number(button.dataset.chapter),part=Number(button.dataset.part);
+    const target=pages.findIndex(page=>page.chapterIndex===index&&page.partIndex===part);
     pageIndex=Math.max(0,target);render();tocBackdrop.hidden=true;
   }));
 }
@@ -136,7 +138,7 @@ let touchStart=0;
 spread.addEventListener("touchstart",event=>{touchStart=event.changedTouches[0].clientX;},{passive:true});
 spread.addEventListener("touchend",event=>{const delta=event.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>45)turn(delta<0?1:-1);},{passive:true});
 window.addEventListener("resize",render);
-fetch("data/"+encodeURIComponent(bookId)+".json").then(response=>{if(!response.ok)throw new Error("Book not found");return response.json();}).then(data=>{
+fetch("data/"+encodeURIComponent(bookId)+".json?v=3", {cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("Book not found");return response.json();}).then(data=>{
   book=data;document.title=data.title+" — Aevielle Library";
   document.getElementById("bookTitle").textContent=data.title;
   document.getElementById("bookByline").textContent=(data.author||"Aevielle")+" · "+(data.year||"");
