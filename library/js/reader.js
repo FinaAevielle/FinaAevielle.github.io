@@ -19,35 +19,33 @@ function makePages(chapter,measure){
   (chapter.paragraphs||[]).forEach(paragraph=>{
     const words=String(paragraph).trim().split(/\s+/).filter(Boolean);
     if(!words.length)return;
-    const whole="<p>"+escapeHTML(words.join(" "))+"</p>";
-    blocks.push(whole);
-    if(fits())return;
-    blocks.pop();
-    if(blocks.length)savePage();
-    blocks.push(whole);
-    if(fits())return;
-    blocks.pop();
     let current=[];
     words.forEach(word=>{
+      if(!current.length){
+        blocks.push("<p>"+escapeHTML(word)+"</p>");
+        if(fits()){
+          current=[word];
+          return;
+        }
+        blocks.pop();
+        if(blocks.length)savePage();
+        blocks.push("<p>"+escapeHTML(word)+"</p>");
+        if(fits())current=[word];
+        else{savePage();current=[];}
+        return;
+      }
       const candidate=current.concat(word);
-      const html="<p>"+escapeHTML(candidate.join(" "))+"</p>";
-      if(current.length)blocks[blocks.length-1]=html;
-      else blocks.push(html);
+      blocks[blocks.length-1]="<p>"+escapeHTML(candidate.join(" "))+"</p>";
       if(fits()){
         current=candidate;
         return;
       }
-      if(current.length){
-        blocks[blocks.length-1]="<p>"+escapeHTML(current.join(" "))+"</p>";
-        savePage();
-      }else{
-        blocks.pop();
-        if(blocks.length)savePage();
-      }
+      blocks[blocks.length-1]="<p>"+escapeHTML(current.join(" "))+"</p>";
+      savePage();
       current=[word];
-      blocks.push("<p>"+escapeHTML(word)+"</p>");
+      blocks.push("<p class=\"continued\">"+escapeHTML(word)+"</p>");
+      if(!fits())savePage();
     });
-    if(current.length&&!blocks.length)blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
   });
   if(opening||blocks.length)savePage();
   if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,opening:true});
