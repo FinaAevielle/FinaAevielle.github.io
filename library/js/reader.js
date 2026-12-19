@@ -10,22 +10,59 @@ let book=null,pages=[],pageIndex=0,fontSize=15,turning=false;
 const progressKey="aevielle-library-progress-"+bookId;
 const isMobile=()=>window.matchMedia("(max-width: 650px)").matches;
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function makePages(chapter){
+function makePages(chapter,measure){
   const result=[];
-  (chapter.paragraphs||[]).forEach((paragraph,index)=>{
-    const chunks=String(paragraph).match(/.{1,470}(?:\s|$)/g)||[paragraph];
-    chunks.forEach(chunk=>result.push({html:"<p>"+escapeHTML(chunk.trim())+"</p>",chapter:chapter.title,chapterIndex:chapter.index}));
+  const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+'</p><h2>'+escapeHTML(chapter.title)+'</h2>';
+  let blocks=[],opening=true;
+  const pageHasContent=()=>blocks.length>0;
+  const renderMeasure=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
+  const savePage=()=>{if(opening||pageHasContent())result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,opening});blocks=[];opening=false;};
+  (chapter.paragraphs||[]).forEach(paragraph=>{
+    const words=String(paragraph).trim().split(/\\s+/).filter(Boolean);
+    if(!words.length)return;
+    const full="<p>"+escapeHTML(words.join(" "))+"</p>";
+    blocks.push(full);
+    if(renderMeasure())return;
+    blocks.pop();
+    if(pageHasContent())savePage();
+    let piece=[];
+    words.forEach(word=>{
+      piece.push(word);
+      blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");
+      if(!renderMeasure()){
+        blocks.pop();
+        if(piece.length>1){piece.pop();blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");savePage();piece=[word];}
+        else{savePage();piece=[word];}
+        blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");
+      }else blocks.pop();
+    });
+    if(piece.length)blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");
+    if(!renderMeasure())savePage();
   });
-  if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index});
-  result[0].opening=true;
+  if(opening||pageHasContent())savePage();
+  if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,opening:true});
   return result;
 }
 function buildPages(){
   pages=[];
+  const measure=document.createElement("div");
+  measure.className="page-inner pagination-measure";
+  const reference=rightPage;
+  const style=getComputedStyle(reference);
+  measure.style.width=reference.clientWidth+"px";
+  measure.style.height=(reference.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom))+"px";
+  measure.style.padding="0";
+  measure.style.position="fixed";
+  measure.style.left="-10000px";
+  measure.style.top="0";
+  measure.style.visibility="hidden";
+  measure.style.fontSize=fontSize+"px";
+  document.body.appendChild(measure);
   book.chapters.forEach((chapter,index)=>{
     chapter.index=index;
-    pages.push(...makePages(chapter));
+    pages.push(...makePages(chapter,measure));
   });
+  measure.remove();
   if(!pages.length)pages=[{html:"<p>This book is waiting for its first chapter. ♡</p>",chapter:"A beginning",chapterIndex:0,opening:true}];
   const saved=Number(localStorage.getItem(progressKey)||0);
   pageIndex=Math.max(0,Math.min(pages.length-1,saved));
