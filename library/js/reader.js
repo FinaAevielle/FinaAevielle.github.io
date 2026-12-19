@@ -21,27 +21,30 @@ function makePages(chapter,measure){
     if(!words.length)return;
     let current=[];
     words.forEach(word=>{
+      if(!current.length){
+        blocks.push("<p>"+escapeHTML(word)+"</p>");
+        if(fits()){
+          current=[word];
+          return;
+        }
+        blocks.pop();
+        if(blocks.length)savePage();
+        blocks.push("<p>"+escapeHTML(word)+"</p>");
+        if(fits())current=[word];
+        else{savePage();current=[];}
+        return;
+      }
       const candidate=current.concat(word);
-      const paragraphHTML="<p"+(current.length?" class=\"continued\"":"")+">"+escapeHTML(candidate.join(" "))+"</p>";
-      if(current.length)blocks[blocks.length-1]=paragraphHTML;
-      else blocks.push(paragraphHTML);
+      blocks[blocks.length-1]="<p>"+escapeHTML(candidate.join(" "))+"</p>";
       if(fits()){
         current=candidate;
         return;
       }
-      if(current.length){
-        blocks[blocks.length-1]="<p"+(current.length===candidate.length?" class=\"continued\"":"")+">"+escapeHTML(current.join(" "))+"</p>";
-        savePage();
-        current=[word];
-        blocks.push("<p class=\"continued\">"+escapeHTML(word)+"</p>");
-      }else{
-        blocks.pop();
-        if(blocks.length)savePage();
-        current=[word];
-        blocks.push("<p>"+escapeHTML(word)+"</p>");
-        if(!fits())savePage();
-        current=[];
-      }
+      blocks[blocks.length-1]="<p>"+escapeHTML(current.join(" "))+"</p>";
+      savePage();
+      current=[word];
+      blocks.push("<p class=\"continued\">"+escapeHTML(word)+"</p>");
+      if(!fits())savePage();
     });
   });
   if(opening||blocks.length)savePage();
