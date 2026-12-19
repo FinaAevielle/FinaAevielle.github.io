@@ -9,6 +9,9 @@ function coverMarkup(book){
   if(book.classified){
     return '<div class="cover classified-cover" aria-label="Classified Content Fina — sealed artwork"><img src="assets/classified-fina.png" alt="A deliberately blurred, sealed artwork teaser" loading="lazy"><span class="classified-stamp">CLASSIFIED CONTENT : FINA</span></div>';
   }
+  if(book.coverStyle==="little-things"){
+    return '<div class="cover little-things-cover" role="img" aria-label="The Little Things We Keep book cover"><span class="ltc-stars" aria-hidden="true">✦　·　☾　·　✧</span><span class="ltc-library-mark" aria-hidden="true">✧ AEVIELLE LIBRARY ✧</span><div class="ltc-art" aria-hidden="true"><span class="ltc-orbit"></span><span class="ltc-moon">☾</span><span class="ltc-glow"></span><span class="ltc-figure figure-one"></span><span class="ltc-figure figure-two"></span><span class="ltc-figure figure-three"></span><span class="ltc-figure figure-four"></span><span class="ltc-shelf"></span></div><span class="ltc-title">The Little<br><em>Things</em> We Keep</span><span class="ltc-byline">A STORY BY AEVIELLE</span><span class="ltc-bottom-star">✧　☾　✧</span></div>';
+  }
   const tone=["rose","navy","sage"].includes(book.coverTone)?book.coverTone:"";
   return '<div class="cover '+tone+'"><span class="cover-moon">☾</span><div><div class="cover-title">'+escapeHTML(book.title)+'</div><div class="cover-subtitle">'+escapeHTML(book.coverLine||"A STORY BY AEVIELLE")+'</div></div></div>';
 }
