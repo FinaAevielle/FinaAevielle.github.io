@@ -19,3 +19,27 @@
 
 /* Chapter titles: natural word spacing, never justified across the line */
 .page-inner h2{text-align:center;text-align-last:center;text-justify:auto;white-space:normal;word-spacing:normal;letter-spacing:normal;}
+
+/* Cinematic chapter-to-chapter book transition */
+.chapter-transition{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#203650 0%,#0d1829 58%,#070e19 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.chapter-transition.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.transition-book{width:min(330px,68vw);aspect-ratio:3/4.25;perspective:1400px;filter:drop-shadow(0 24px 34px #0008);transform-style:preserve-3d}
+.transition-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vh,22px);padding:28px 25px;text-align:center;overflow:hidden;border:1px solid #8baabd55;border-radius:4px 11px 11px 4px;background:radial-gradient(ellipse at 50% 30%,#263f5c,#14263e 65%,#0b1729);box-shadow:inset 8px 0 12px #d9eff00c,inset -3px 0 8px #0005}
+.transition-cover:before{content:"";position:absolute;inset:13px;border:1px solid #b9d2df45;pointer-events:none}
+.transition-cover:after{content:"";position:absolute;inset:20px;border:1px solid #b9d2df1c;pointer-events:none}
+.cover-ornament{color:#c1d8e5;font-size:1.2rem;letter-spacing:5px}
+.cover-author,.cover-bottom{font:600 .53rem var(--sans);letter-spacing:3px;color:#a9c2d0}
+.cover-title{max-width:250px;font:400 clamp(1.55rem,4vw,2.2rem)/1.2 var(--serif);color:#edf3f4;text-wrap:balance}
+.cover-divider{font-size:.7rem;color:#9db9c8;letter-spacing:3px}
+.cover-chapter{font:600 .68rem var(--sans);letter-spacing:3px;color:#d1e2e9}
+.cover-subtitle{max-width:230px;font:italic 1rem var(--serif);color:#a9c2d0;text-wrap:balance}
+.cover-bottom{position:absolute;bottom:32px;font-size:.45rem;letter-spacing:2px}
+.chapter-transition.book-closing .transition-book{animation:bookClose .82s cubic-bezier(.2,.7,.25,1) both}
+.chapter-transition .transition-book.cover-slide-out{animation:coverOut .62s cubic-bezier(.65,0,.85,.35) both}
+.chapter-transition .transition-book.cover-slide-in{animation:coverIn .68s cubic-bezier(.16,.75,.25,1) both}
+.chapter-transition .transition-book.book-opening{animation:bookOpen .82s cubic-bezier(.2,.7,.25,1) both}
+@keyframes bookClose{0%{transform:rotateY(-28deg) scale(1.08);opacity:1}55%{transform:rotateY(0) scale(1);opacity:1}100%{transform:rotateY(0) scale(.96);opacity:1}}
+@keyframes coverOut{0%{transform:translateX(0) rotateY(0);opacity:1}100%{transform:translateX(-38vw) rotateY(16deg) scale(.9);opacity:0}}
+@keyframes coverIn{0%{transform:translateX(38vw) rotateY(-16deg) scale(.9);opacity:0}100%{transform:translateX(0) rotateY(0) scale(1);opacity:1}}
+@keyframes bookOpen{0%{transform:rotateY(0) scale(1)}55%{transform:rotateY(-28deg) scale(1.04)}100%{transform:rotateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.chapter-transition,.chapter-transition *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
