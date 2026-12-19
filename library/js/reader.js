@@ -94,7 +94,8 @@ function nextChapterStart(chapterIndex){
 }
 function render(){
   const mobile=isMobile();
-  const left=mobile?null:pages[pageIndex];
+  const current=pages[pageIndex];
+  const left=mobile?null:current;
   const candidate=pages[mobile?pageIndex:pageIndex+1];
   const right=candidate&&(!left||candidate.chapterIndex===left.chapterIndex)?candidate:null;
   leftPage.innerHTML=left?pageHTML(left,pageIndex+1):"";
@@ -106,11 +107,12 @@ function render(){
   document.getElementById("progressText").textContent=progress+"%";
   previousButton.disabled=pageIndex<=0;
   const step=mobile?1:2;
-  const end=left?chapterEndIndex(left.chapterIndex):-1;
-  const chapterNext=left?nextChapterStart(left.chapterIndex):-1;
-  const atChapterEnd=left&&pageIndex+step>end;
+  const activePage=mobile?current:left;
+  const end=activePage?chapterEndIndex(activePage.chapterIndex):-1;
+  const chapterNext=activePage?nextChapterStart(activePage.chapterIndex):-1;
+  const atChapterEnd=activePage&&pageIndex+step>end;
   nextButton.textContent=atChapterEnd?(chapterNext>=0?"END":"THE END"):"Next →";
-  nextButton.disabled=!left||(atChapterEnd&&chapterNext<0);
+  nextButton.disabled=!activePage||(atChapterEnd&&chapterNext<0);
   localStorage.setItem(progressKey,String(pageIndex));
   document.querySelectorAll(".page-inner").forEach(el=>el.style.fontSize=fontSize+"px");
 }
@@ -172,7 +174,7 @@ function turn(direction){
   spread.classList.remove("turn-next","turn-prev");
   void spread.offsetWidth;
   spread.classList.add(direction>0?"turn-next":"turn-prev");
-  setTimeout(()=>{pageIndex=next;render();spread.classList.remove("turn-next","turn-prev");turning=false;},260);
+  setTimeout(()=>{pageIndex=next;render();spread.classList.remove("turn-next","turn-prev");turning=false;},560);
 }
 function renderTOC(){
   const list=document.getElementById("tocList");
