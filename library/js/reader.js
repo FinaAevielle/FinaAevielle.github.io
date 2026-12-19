@@ -92,12 +92,30 @@ function chapterEndIndex(chapterIndex){
 function nextChapterStart(chapterIndex){
   return pages.findIndex(page=>page.chapterIndex>chapterIndex);
 }
+function partEndIndex(page){
+  for(let i=pages.length-1;i>=0;i--){
+    if(pages[i].chapterIndex===page.chapterIndex&&pages[i].partIndex===page.partIndex)return i;
+  }
+  return -1;
+}
+function nextPartStart(page){
+  return pages.findIndex(item=>item.chapterIndex>page.chapterIndex||
+    (item.chapterIndex===page.chapterIndex&&item.partIndex>page.partIndex));
+}
+function previousPartEnd(page){
+  let end=-1;
+  for(let i=0;i<pages.length;i++){
+    if(pages[i].chapterIndex<page.chapterIndex||
+      (pages[i].chapterIndex===page.chapterIndex&&pages[i].partIndex<page.partIndex))end=i;
+  }
+  return end;
+}
 function render(){
   const mobile=isMobile();
   const current=pages[pageIndex];
   const left=mobile?null:current;
   const candidate=pages[mobile?pageIndex:pageIndex+1];
-  const right=candidate&&(!left||candidate.chapterIndex===left.chapterIndex)?candidate:null;
+  const right=candidate&&(!left||(candidate.chapterIndex===left.chapterIndex&&candidate.partIndex===left.partIndex))?candidate:null;
   leftPage.innerHTML=left?pageHTML(left,pageIndex+1):"";
   rightPage.innerHTML=right?pageHTML(right,mobile?pageIndex+1:pageIndex+2):'<div class="page-inner"><p></p></div>';
   document.getElementById("leftNumber").textContent=left?String(pageIndex+1):"";
@@ -154,16 +172,18 @@ function turn(direction){
   if(direction>0){
     if(next<0)return;
     const current=pages[pageIndex];
-    const end=chapterEndIndex(current.chapterIndex);
+    const end=partEndIndex(current);
     if(next>end){
-      const target=nextChapterStart(current.chapterIndex);
+      const target=nextPartStart(current);
       if(target>=0){transitionToChapter(target,1);return;}
       return;
     }
   }else{
     const current=pages[pageIndex];
-    const previousEnd=previousChapterEnd(current.chapterIndex);
-    if(previousEnd>=0&&(next<0||pages[next].chapterIndex!==current.chapterIndex)){
+    const previousEnd=previousPartEnd(current);
+    if(previousEnd>=0&&(next<0||
+      pages[next].chapterIndex!==current.chapterIndex||
+      pages[next].partIndex!==current.partIndex)){
       const target=isMobile()?previousEnd:Math.max(0,previousEnd-1);
       transitionToChapter(target,-1);
       return;
