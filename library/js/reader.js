@@ -12,7 +12,7 @@ const isMobile=()=>window.matchMedia("(max-width: 650px)").matches;
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function makePages(chapter,part,measure){
   const result=[];
-  const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+' · '+escapeHTML(part.label)+'</p><h2>'+escapeHTML(chapter.title)+'</h2><h3 class="part-title">'+escapeHTML(part.title)+'</h3>';
+  const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+' · '+escapeHTML(part.label)+'</p><h2>'+escapeHTML(chapter.title)+'</h2>';
   let blocks=[],opening=true;
   const fits=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
   const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,partIndex:part.index,partTitle:part.title,partLabel:part.label,opening});blocks=[];opening=false;};
@@ -83,7 +83,7 @@ function buildPages(){
 }
 function pageHTML(page,number){
   if(!page)return "";
-  return (page.opening?'<p class="chapter-kicker">CHAPTER '+String(page.chapterIndex+1).padStart(2,"0")+' · '+escapeHTML(page.partLabel||"")+'</p><h2>'+escapeHTML(page.chapter)+'</h2><h3 class="part-title">'+escapeHTML(page.partTitle||"")+'</h3>':"")+page.html;
+  return (page.opening?'<p class="chapter-kicker">CHAPTER '+String(page.chapterIndex+1).padStart(2,"0")+' · '+escapeHTML(page.partLabel||"")+'</p><h2>'+escapeHTML(page.chapter)+'</h2>':"")+page.html;
 }
 function render(){
   const mobile=isMobile();
