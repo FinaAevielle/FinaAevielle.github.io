@@ -14,33 +14,40 @@ function makePages(chapter,measure){
   const result=[];
   const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+'</p><h2>'+escapeHTML(chapter.title)+'</h2>';
   let blocks=[],opening=true;
-  const renderMeasure=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
+  const fits=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
   const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,opening});blocks=[];opening=false;};
   (chapter.paragraphs||[]).forEach(paragraph=>{
-    const words=String(paragraph).trim().split(/\\s+/).filter(Boolean);
+    const words=String(paragraph).trim().split(/\s+/).filter(Boolean);
     if(!words.length)return;
-    blocks.push("<p>"+escapeHTML(words.join(" "))+"</p>");
-    if(renderMeasure())return;
+    const whole="<p>"+escapeHTML(words.join(" "))+"</p>";
+    blocks.push(whole);
+    if(fits())return;
     blocks.pop();
     if(blocks.length)savePage();
+    blocks.push(whole);
+    if(fits())return;
+    blocks.pop();
     let current=[];
     words.forEach(word=>{
       const candidate=current.concat(word);
-      blocks.push("<p>"+escapeHTML(candidate.join(" "))+"</p>");
-      if(renderMeasure()){
-        blocks.pop();
+      const html="<p>"+escapeHTML(candidate.join(" "))+"</p>";
+      if(current.length)blocks[blocks.length-1]=html;
+      else blocks.push(html);
+      if(fits()){
         current=candidate;
+        return;
+      }
+      if(current.length){
+        blocks[blocks.length-1]="<p>"+escapeHTML(current.join(" "))+"</p>";
+        savePage();
       }else{
         blocks.pop();
-        if(current.length){blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");savePage();}
-        current=[word];
-        blocks.push("<p>"+escapeHTML(word)+"</p>");
-        if(renderMeasure())blocks.pop();
-        else savePage();
+        if(blocks.length)savePage();
       }
+      current=[word];
+      blocks.push("<p>"+escapeHTML(word)+"</p>");
     });
-    if(current.length)blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
-    if(!renderMeasure())savePage();
+    if(current.length&&!blocks.length)blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
   });
   if(opening||blocks.length)savePage();
   if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,opening:true});
