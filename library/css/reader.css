@@ -48,3 +48,32 @@
 .chapter-transition .transition-book.cover-slide-in-reverse{animation:coverInReverse .68s cubic-bezier(.16,.75,.25,1) both}
 @keyframes coverOutReverse{0%{transform:translateX(0) rotateY(0);opacity:1}100%{transform:translateX(38vw) rotateY(-16deg) scale(.9);opacity:0}}
 @keyframes coverInReverse{0%{transform:translateX(-38vw) rotateY(16deg) scale(.9);opacity:0}100%{transform:translateX(0) rotateY(0) scale(1);opacity:1}}
+
+
+/* Clear separation between the two physical pages in the desktop spread */
+@media (min-width: 651px){
+  .book-spread{
+    column-gap:14px;
+    padding:0 5px;
+    transform-style:preserve-3d;
+    background:linear-gradient(90deg,
+      transparent 0,
+      transparent calc(50% - 16px),
+      #0b1422 50%,
+      transparent calc(50% + 16px),
+      transparent 100%);
+  }
+  .paper-page{
+    border:1px solid #d8d4ca;
+    border-radius:5px;
+    box-shadow:0 2px 8px #0002, inset 0 0 14px #7772;
+  }
+  .left-page{
+    border-right:1px solid #d8d4ca;
+    background:linear-gradient(90deg,#e8e4da 0,#f7f5ee 5%,#f7f5ee 100%);
+  }
+  .right-page{
+    border-left:1px solid #d8d4ca;
+    background:linear-gradient(270deg,#e8e4da 0,#f7f5ee 5%,#f7f5ee 100%);
+  }
+}
