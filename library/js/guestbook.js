@@ -61,45 +61,75 @@
       $("guestNotes").innerHTML = '<p class="quiet">No notes just yet. Yours could be the first little light. ♡</p>';
       return;
     }
+    let currentNote = 0;
     $("guestNotes").innerHTML =
       '<div class="notes-carousel" aria-label="Approved guestbook notes">' +
         '<div class="notes-carousel-top">' +
-          '<span class="notes-page" id="notesPage" aria-live="polite">1 / 1</span>' +
+          '<span class="notes-page" id="notesPage" aria-live="polite">1 / ' + data.length + '</span>' +
           '<div class="notes-controls">' +
-            '<button type="button" class="notes-arrow" id="notesPrev" aria-label="Previous notes" disabled>←</button>' +
-            '<button type="button" class="notes-arrow" id="notesNext" aria-label="Next notes">→</button>' +
+            '<button type="button" class="notes-arrow" id="notesPrev" aria-label="Previous note" disabled>←</button>' +
+            '<button type="button" class="notes-arrow" id="notesNext" aria-label="Next note"' + (data.length < 2 ? ' disabled' : '') + '>→</button>' +
           '</div>' +
         '</div>' +
-        '<div class="notes-viewport" id="notesViewport" tabindex="0" aria-label="Swipe or use arrow keys to browse notes">' +
-          '<div class="notes-track">' + data.map(note =>
-            '<article class="note-card"><p>' + escapeHTML(note.message) +
-            '</p><footer><span>' + escapeHTML(note.display_name || "Anonymous") +
-            '</span><time>' + escapeHTML(prettyDate(note.created_at)) + '</time></footer></article>'
-          ).join("") + '</div>' +
+        '<div class="notes-stage" id="notesStage" aria-live="polite">' +
+          renderNote(data[0]) +
         '</div>' +
       '</div>';
-    setupNotesCarousel();
+    setupNotesCarousel(data);
   }
 
-  function setupNotesCarousel() {
-    const viewport = $("notesViewport");
+  function renderNote(note, animationClass = "") {
+    return '<article class="note-card ' + animationClass + '"><p>' + escapeHTML(note.message) +
+      '</p><footer><span>' + escapeHTML(note.display_name || "Anonymous") +
+      '</span><time>' + escapeHTML(prettyDate(note.created_at)) + '</time></footer></article>';
+  }
+
+  function setupNotesCarousel(notes) {
+    const stage = $("notesStage");
     const previous = $("notesPrev");
     const next = $("notesNext");
     const page = $("notesPage");
-    if (!viewport || !previous || !next || !page) return;
+    if (!stage || !previous || !next || !page) return;
+
+    let current = 0;
+    let changing = false;
 
     const update = () => {
-      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      const current = maxScroll ? Math.round(viewport.scrollLeft / viewport.clientWidth) + 1 : 1;
-      const total = maxScroll ? Math.ceil(viewport.scrollWidth / viewport.clientWidth) : 1;
-      page.textContent = current + " / " + total;
-      previous.disabled = viewport.scrollLeft <= 2;
-      next.disabled = viewport.scrollLeft >= maxScroll - 2;
+      page.textContent = (current + 1) + " / " + notes.length;
+      previous.disabled = changing || current === 0;
+      next.disabled = changing || current === notes.length - 1;
     };
-    previous.addEventListener("click", () => viewport.scrollBy({ left: -viewport.clientWidth, behavior: "smooth" }));
-    next.addEventListener("click", () => viewport.scrollBy({ left: viewport.clientWidth, behavior: "smooth" }));
-    viewport.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+
+    const changeNote = (direction) => {
+      const target = current + direction;
+      if (changing || target < 0 || target >= notes.length) return;
+      changing = true;
+      update();
+
+      const outgoing = stage.querySelector(".note-card");
+      const exitClass = direction > 0 ? "note-exit-left" : "note-exit-right";
+      const enterClass = direction > 0 ? "note-enter-right" : "note-enter-left";
+      outgoing.classList.add(exitClass);
+
+      window.setTimeout(() => {
+        current = target;
+        stage.innerHTML = renderNote(notes[current], enterClass);
+        const incoming = stage.querySelector(".note-card");
+        incoming.addEventListener("animationend", () => incoming.classList.remove(enterClass), { once: true });
+        window.setTimeout(() => {
+          incoming.classList.remove(enterClass);
+          changing = false;
+          update();
+        }, 520);
+      }, 300);
+    };
+
+    previous.addEventListener("click", () => changeNote(-1));
+    next.addEventListener("click", () => changeNote(1));
+    stage.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") changeNote(-1);
+      if (event.key === "ArrowRight") changeNote(1);
+    });
     update();
   }
 
