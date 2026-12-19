@@ -48,3 +48,28 @@
 .chapter-transition .transition-book.cover-slide-in-reverse{animation:coverInReverse .68s cubic-bezier(.16,.75,.25,1) both}
 @keyframes coverOutReverse{0%{transform:translateX(0) rotateY(0);opacity:1}100%{transform:translateX(38vw) rotateY(-16deg) scale(.9);opacity:0}}
 @keyframes coverInReverse{0%{transform:translateX(-38vw) rotateY(16deg) scale(.9);opacity:0}100%{transform:translateX(0) rotateY(0) scale(1);opacity:1}}
+
+
+/* Compact, book-like reading rhythm — applies to every title and every page. */
+.page-inner{
+  text-align:left;
+  text-justify:auto;
+  line-height:1.58;
+  word-spacing:normal;
+  letter-spacing:normal;
+  overflow-wrap:break-word;
+}
+.page-inner p{
+  margin:0 0 .38em;
+  text-indent:1.15em;
+}
+.page-inner p:first-child,
+.page-inner p.continued:first-child{
+  text-indent:0;
+}
+.page-inner .chapter-kicker{margin-bottom:9px;}
+.page-inner h2{margin-bottom:16px;}
+@media(max-width:650px){
+  .page-inner{line-height:1.55;}
+  .page-inner p{margin-bottom:.38em;}
+}
