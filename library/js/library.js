@@ -7,7 +7,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
 function coverMarkup(book){
   if(book.classified){
-    return '<button class="cover classified-cover" type="button" data-classified-artwork aria-label="Open the Classified Content Fina artwork"><img src="assets/classified-fina.png" alt="A veiled black silhouette surrounded by lavender flowers, crystals and crossed chains" loading="lazy"><span class="classified-view-hint" aria-hidden="true">VIEW SEALED ARTWORK</span></button>';
+    return '<button class="cover classified-cover" type="button" data-classified-artwork aria-label="Open the Classified Content Fina artwork"><img src="assets/classified-fina.png" alt="A veiled black silhouette surrounded by lavender flowers, crystals and crossed chains" loading="lazy"></button>';
   }
   const tone=["rose","navy","sage"].includes(book.coverTone)?book.coverTone:"";
   return '<div class="cover '+tone+'"><span class="cover-moon">☾</span><div><div class="cover-title">'+escapeHTML(book.title)+'</div><div class="cover-subtitle">'+escapeHTML(book.coverLine||"A STORY BY AEVIELLE")+'</div></div></div>';
