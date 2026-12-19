@@ -120,9 +120,6 @@ function render(){
   rightPage.innerHTML=right?pageHTML(right,mobile?pageIndex+1:pageIndex+2):'<div class="page-inner"><p></p></div>';
   document.getElementById("leftNumber").textContent=left?String(pageIndex+1):"";
   document.getElementById("rightNumber").textContent=right?String(mobile?pageIndex+1:pageIndex+2):"";
-  const progress=Math.min(100,Math.round((pageIndex+1)/pages.length*100));
-  document.getElementById("progressFill").style.width=progress+"%";
-  document.getElementById("progressText").textContent=progress+"%";
   previousButton.disabled=pageIndex<=0;
   const step=mobile?1:2;
   const activePage=mobile?current:left;
