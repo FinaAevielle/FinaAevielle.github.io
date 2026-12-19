@@ -148,8 +148,9 @@ function turn(direction){
   if(turning)return;
   const step=isMobile()?1:2;
   const next=pageIndex+(direction*step);
-  if(next<0||next>=pages.length)return;
+  if(next>=pages.length)return;
   if(direction>0){
+    if(next<0)return;
     const current=pages[pageIndex];
     const end=chapterEndIndex(current.chapterIndex);
     if(next>end){
@@ -160,11 +161,12 @@ function turn(direction){
   }else{
     const current=pages[pageIndex];
     const previousEnd=previousChapterEnd(current.chapterIndex);
-    if(previousEnd>=0&&next<0||previousEnd>=0&&pages[next].chapterIndex!==current.chapterIndex){
+    if(previousEnd>=0&&(next<0||pages[next].chapterIndex!==current.chapterIndex)){
       const target=isMobile()?previousEnd:Math.max(0,previousEnd-1);
       transitionToChapter(target,-1);
       return;
     }
+    if(next<0)return;
   }
   turning=true;
   spread.classList.remove("turn-next","turn-prev");
