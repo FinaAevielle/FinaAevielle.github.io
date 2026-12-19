@@ -1,5 +1,5 @@
 const params=new URLSearchParams(location.search);
-const bookId=params.get("book")||"demo";
+let bookId=params.get("book")||"demo";
 const leftPage=document.getElementById("leftPage");
 const rightPage=document.getElementById("rightPage");
 const spread=document.getElementById("bookSpread");
@@ -7,7 +7,7 @@ const previousButton=document.getElementById("previousButton");
 const nextButton=document.getElementById("nextButton");
 const tocBackdrop=document.getElementById("tocBackdrop");
 let book=null,pages=[],pageIndex=0,fontSize=15,turning=false;
-const progressKey="aevielle-library-progress-"+bookId;
+let progressKey="aevielle-library-progress-"+bookId;
 const isMobile=()=>window.matchMedia("(max-width: 650px)").matches;
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function makePages(chapter,part,measure){
@@ -126,12 +126,58 @@ function render(){
   const end=activePage?chapterEndIndex(activePage.chapterIndex):-1;
   const chapterNext=activePage?nextChapterStart(activePage.chapterIndex):-1;
   const atChapterEnd=activePage&&pageIndex+step>end;
-  nextButton.textContent=atChapterEnd?(chapterNext>=0?"END":"THE END"):"Next →";
+  nextButton.textContent="→";
   nextButton.disabled=!activePage||(atChapterEnd&&chapterNext<0);
   localStorage.setItem(progressKey,String(pageIndex));
   document.querySelectorAll(".page-inner").forEach(el=>el.style.fontSize=fontSize+"px");
 }
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function transitionToBook(targetBookId){
+  if(turning||!targetBookId||targetBookId===bookId)return;
+  turning=true;
+  const overlay=document.getElementById("chapterTransition");
+  const cover=document.getElementById("transitionBook");
+  overlay.classList.add("is-visible","book-closing");
+  cover.classList.remove("book-opening","cover-slide-out","cover-slide-in","cover-slide-out-reverse","cover-slide-in-reverse");
+  await wait(850);
+  overlay.classList.remove("book-closing");
+  cover.classList.add("cover-slide-out");
+  await wait(650);
+  let nextBook;
+  try{
+    const response=await fetch("data/"+encodeURIComponent(targetBookId)+".json?v=3",{cache:"no-store"});
+    if(!response.ok)throw new Error("Book not found");
+    nextBook=await response.json();
+  }catch(error){
+    cover.classList.remove("cover-slide-out");
+    cover.classList.add("cover-slide-in");
+    await wait(700);
+    cover.classList.remove("cover-slide-in");
+    cover.classList.add("book-opening");
+    await wait(850);
+    overlay.classList.remove("is-visible");
+    cover.classList.remove("book-opening");
+    turning=false;
+    return;
+  }
+  bookId=targetBookId;
+  progressKey="aevielle-library-progress-"+bookId;
+  book=nextBook;
+  document.title=book.title+" — Aevielle Library";
+  document.getElementById("bookTitle").textContent=book.title;
+  document.getElementById("bookByline").textContent=(book.author||"Aevielle")+" · "+(book.year||"");
+  document.getElementById("transitionTitle").textContent=book.title;
+  buildPages();
+  cover.classList.remove("cover-slide-out");
+  cover.classList.add("cover-slide-in");
+  await wait(700);
+  cover.classList.remove("cover-slide-in");
+  cover.classList.add("book-opening");
+  await wait(850);
+  overlay.classList.remove("is-visible");
+  cover.classList.remove("book-opening");
+  turning=false;
+}
 async function transitionToChapter(targetIndex,direction=1){
   if(turning||targetIndex<0)return;
   turning=true;
@@ -193,16 +239,33 @@ function turn(direction){
   spread.classList.add(direction>0?"turn-next":"turn-prev");
   setTimeout(()=>{pageIndex=next;render();spread.classList.remove("turn-next","turn-prev");turning=false;},560);
 }
-function renderTOC(){
+async function renderTOC(){
   const list=document.getElementById("tocList");
-  list.innerHTML=book.chapters.map((chapter,index)=>{
+  list.innerHTML='<p class="toc-loading">Finding the books on this shelf…</p>';
+  let shelf=[];
+  try{
+    const response=await fetch("data/books.json?v=1",{cache:"no-store"});
+    if(!response.ok)throw new Error("Shelf unavailable");
+    const data=await response.json();
+    shelf=(data.books||[]).filter(item=>!item.classified);
+  }catch(error){shelf=[];}
+  const bookItems=shelf.map(item=>'<button class="toc-item toc-book-item '+(item.id===bookId?"is-current":"")+'" type="button" data-book="'+escapeHTML(item.id)+'"><span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.genre||"")+'</small></span><small>'+(item.id===bookId?"Currently reading":"Open ↗")+'</small></button>').join("");
+  const chapterItems=book.chapters.map((chapter,index)=>{
     const parts=chapter.parts||[{title:chapter.title,paragraphs:chapter.paragraphs||[]}];
-    return '<div class="toc-chapter"><div class="toc-chapter-title">'+String(index+1).padStart(2,"0")+' · '+escapeHTML(chapter.title)+'</div>'+parts.map((part,partIndex)=>'<button class="toc-item toc-part-item" type="button" data-chapter="'+index+'" data-part="'+partIndex+'"><span>'+escapeHTML(part.title)+'</span><small>Open ↗</small></button>').join("")+'</div>';
+    return '<div class="toc-chapter"><div class="toc-chapter-title">'+String(index+1).padStart(2,"0")+' · '+escapeHTML(chapter.title)+'</div>'+parts.map((part,partIndex)=>'<button class="toc-item toc-part-item" type="button" data-chapter="'+index+'" data-part="'+partIndex+'"><span>'+escapeHTML(part.title)+'</span><small>Go to part ↗</small></button>').join("")+'</div>';
   }).join("");
-  list.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{
+  list.innerHTML='<div class="toc-section-heading">CHOOSE A BOOK</div>'+bookItems+'<div class="toc-section-heading toc-chapters-heading">IN THIS BOOK</div>'+chapterItems;
+  list.querySelectorAll("[data-book]").forEach(button=>button.addEventListener("click",()=>{
+    const targetBookId=button.dataset.book;
+    if(targetBookId===bookId){tocBackdrop.hidden=true;return;}
+    transitionToBook(targetBookId);
+  }));
+  list.querySelectorAll("[data-chapter]").forEach(button=>button.addEventListener("click",()=>{
     const index=Number(button.dataset.chapter),part=Number(button.dataset.part);
     const target=pages.findIndex(page=>page.chapterIndex===index&&page.partIndex===part);
-    pageIndex=Math.max(0,target);render();tocBackdrop.hidden=true;
+    if(target<0)return;
+    tocBackdrop.hidden=true;
+    if(target!==pageIndex)transitionToChapter(target,target>pageIndex?1:-1);
   }));
 }
 previousButton.addEventListener("click",()=>turn(-1));
