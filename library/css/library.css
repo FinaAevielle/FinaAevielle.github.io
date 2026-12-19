@@ -56,3 +56,28 @@
 .classified-cover:hover img,.classified-cover:focus-visible img{filter:blur(6px) brightness(.78) saturate(.82);transform:scale(1.08)}
 .classified-cover:focus-visible{outline:none}
 .classified-lightbox,.classified-lightbox-close{display:none}
+
+
+/* =========================================================
+   THE LITTLE THINGS WE KEEP — illustrated Library cover
+   ========================================================= */
+.little-things-cover{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;isolation:isolate;overflow:hidden;color:#f7edf8;text-align:center;padding:17px 14px 13px;border:0;background:radial-gradient(ellipse at 50% 43%,#59486e 0%,#302942 43%,#171b30 100%);box-shadow:inset 0 0 0 1px rgba(244,222,190,.38),inset 0 0 32px #080d1d99}
+.little-things-cover:before{inset:7px;width:auto;height:auto;border:1px solid #d9bd83;border-radius:2px;z-index:5;box-shadow:inset 0 0 0 3px #211c2c,0 0 0 1px #d9bd8344}
+.little-things-cover:after{inset:12px;width:auto;height:auto;border:1px solid #d9bd8377;border-radius:1px;z-index:5}
+.ltc-stars{position:absolute;top:14px;z-index:6;color:#f2dcae;font: .7rem var(--serif);letter-spacing:4px;text-shadow:0 0 9px #f7dfb988}
+.ltc-library-mark{position:absolute;top:29px;z-index:6;color:#e5d0a5;font:600 .38rem var(--sans);letter-spacing:2px}
+.ltc-art{position:absolute;inset:49px 12px 48px;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#a58caf55,transparent 62%)}
+.ltc-orbit{position:absolute;width:76%;height:70%;left:12%;top:8%;border:1px solid #d8c4e777;border-radius:50%;transform:rotate(-23deg)}
+.ltc-moon{position:absolute;right:18%;top:3%;font:3rem var(--serif);color:#f2dfb8;text-shadow:0 0 18px #f1d8a688}
+.ltc-glow{position:absolute;left:20%;right:20%;bottom:17%;height:30%;background:radial-gradient(ellipse,#c3a6c955,transparent 70%);filter:blur(8px)}
+.ltc-figure{position:absolute;bottom:16%;width:18%;height:49%;border-radius:48% 48% 8% 8%;background:linear-gradient(180deg,#171522,#0c1222);box-shadow:0 0 0 1px #d9c4e733,0 0 18px #b89bc933}
+.ltc-figure:before{content:"";position:absolute;width:56%;aspect-ratio:1;left:22%;top:-23%;border-radius:50%;background:#171522;box-shadow:0 0 0 1px #d9c4e744}
+.ltc-figure.figure-one{left:13%;height:43%;background:linear-gradient(180deg,#7d668f,#211a32)}
+.ltc-figure.figure-two{left:33%;height:51%;background:linear-gradient(180deg,#71816d,#1c2928)}
+.ltc-figure.figure-three{left:53%;height:54%;background:linear-gradient(180deg,#657a9c,#172238)}
+.ltc-figure.figure-four{left:73%;height:46%;background:linear-gradient(180deg,#a4a1a0,#292b36)}
+.ltc-shelf{position:absolute;bottom:11%;left:7%;right:7%;height:2px;background:linear-gradient(90deg,transparent,#d7bd88,#f1dcae,#d7bd88,transparent);box-shadow:0 5px 0 #c7a97533}
+.ltc-title{position:relative;z-index:6;margin-top:auto;color:#fff5e7;font:500 clamp(1rem,2vw,1.38rem)/1.02 "Playfair Display",Georgia,serif;letter-spacing:.2px;text-shadow:0 2px 4px #100d1d,0 0 10px #d4b8e477;-webkit-text-stroke:.25px #d8bd91}
+.ltc-title em{font-style:italic;color:#e3c9ec;text-shadow:0 0 9px #d8b5e899}
+.ltc-byline{position:relative;z-index:6;margin-top:7px;color:#e8d4aa;font:600 .39rem var(--sans);letter-spacing:2px;text-shadow:0 1px 4px #090d19}
+.ltc-bottom-star{position:absolute;bottom:13px;z-index:6;color:#e8d2a5;font:.65rem var(--serif);letter-spacing:4px}
