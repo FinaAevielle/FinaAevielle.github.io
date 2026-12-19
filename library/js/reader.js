@@ -57,7 +57,7 @@ function buildPages(){
   measure.className="page-inner pagination-measure";
   const reference=rightPage;
   const style=getComputedStyle(reference);
-  measure.style.width=reference.clientWidth+"px";
+  measure.style.width=(reference.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))+"px";
   measure.style.height=(reference.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom))+"px";
   measure.style.padding="0";
   measure.style.position="fixed";
