@@ -29,25 +29,25 @@ function makePages(chapter,measure){
     blocks.pop();
     let current=[];
     words.forEach(word=>{
-      current.push(word);
-      blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
-      if(fits())return;
-      blocks.pop();
-      current.pop();
+      const candidate=current.concat(word);
+      const html="<p>"+escapeHTML(candidate.join(" "))+"</p>";
+      if(current.length)blocks[blocks.length-1]=html;
+      else blocks.push(html);
+      if(fits()){
+        current=candidate;
+        return;
+      }
       if(current.length){
-        blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
+        blocks[blocks.length-1]="<p>"+escapeHTML(current.join(" "))+"</p>";
         savePage();
-      }else if(blocks.length){
-        savePage();
+      }else{
+        blocks.pop();
+        if(blocks.length)savePage();
       }
       current=[word];
       blocks.push("<p>"+escapeHTML(word)+"</p>");
-      if(fits())return;
-      blocks.pop();
-      savePage();
-      current=[];
     });
-    if(current.length)blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
+    if(current.length&&!blocks.length)blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
   });
   if(opening||blocks.length)savePage();
   if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,opening:true});
