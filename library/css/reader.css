@@ -15,3 +15,7 @@
 .toc-chapter{margin:0 0 1rem;}
 .toc-chapter-title{padding:.55rem .8rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;}
 .toc-part-item{margin-left:.65rem;width:calc(100% - .65rem);}
+
+
+/* Chapter titles: natural word spacing, never justified across the line */
+.page-inner h2{text-align:center;text-align-last:center;text-justify:auto;white-space:normal;word-spacing:normal;letter-spacing:normal;}
