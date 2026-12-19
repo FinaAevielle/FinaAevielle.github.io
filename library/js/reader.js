@@ -14,32 +14,35 @@ function makePages(chapter,measure){
   const result=[];
   const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+'</p><h2>'+escapeHTML(chapter.title)+'</h2>';
   let blocks=[],opening=true;
-  const pageHasContent=()=>blocks.length>0;
   const renderMeasure=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
-  const savePage=()=>{if(opening||pageHasContent())result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,opening});blocks=[];opening=false;};
+  const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,opening});blocks=[];opening=false;};
   (chapter.paragraphs||[]).forEach(paragraph=>{
     const words=String(paragraph).trim().split(/\\s+/).filter(Boolean);
     if(!words.length)return;
-    const full="<p>"+escapeHTML(words.join(" "))+"</p>";
-    blocks.push(full);
+    blocks.push("<p>"+escapeHTML(words.join(" "))+"</p>");
     if(renderMeasure())return;
     blocks.pop();
-    if(pageHasContent())savePage();
-    let piece=[];
+    if(blocks.length)savePage();
+    let current=[];
     words.forEach(word=>{
-      piece.push(word);
-      blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");
-      if(!renderMeasure()){
+      const candidate=current.concat(word);
+      blocks.push("<p>"+escapeHTML(candidate.join(" "))+"</p>");
+      if(renderMeasure()){
         blocks.pop();
-        if(piece.length>1){piece.pop();blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");savePage();piece=[word];}
-        else{savePage();piece=[word];}
-        blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");
-      }else blocks.pop();
+        current=candidate;
+      }else{
+        blocks.pop();
+        if(current.length){blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");savePage();}
+        current=[word];
+        blocks.push("<p>"+escapeHTML(word)+"</p>");
+        if(renderMeasure())blocks.pop();
+        else savePage();
+      }
     });
-    if(piece.length)blocks.push("<p>"+escapeHTML(piece.join(" "))+"</p>");
+    if(current.length)blocks.push("<p>"+escapeHTML(current.join(" "))+"</p>");
     if(!renderMeasure())savePage();
   });
-  if(opening||pageHasContent())savePage();
+  if(opening||blocks.length)savePage();
   if(!result.length)result.push({html:"<p>This chapter is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,opening:true});
   return result;
 }
