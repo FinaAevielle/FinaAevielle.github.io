@@ -23,10 +23,7 @@ function makePages(chapter,measure){
     words.forEach(word=>{
       if(!current.length){
         blocks.push("<p>"+escapeHTML(word)+"</p>");
-        if(fits()){
-          current=[word];
-          return;
-        }
+        if(fits()){current=[word];return;}
         blocks.pop();
         if(blocks.length)savePage();
         blocks.push("<p>"+escapeHTML(word)+"</p>");
@@ -36,15 +33,24 @@ function makePages(chapter,measure){
       }
       const candidate=current.concat(word);
       blocks[blocks.length-1]="<p>"+escapeHTML(candidate.join(" "))+"</p>";
-      if(fits()){
-        current=candidate;
-        return;
+      if(fits()){current=candidate;return;}
+      const carryCount=Math.min(3,current.length);
+      const carry=current.slice(-carryCount);
+      const keep=current.slice(0,-carryCount);
+      if(keep.length)blocks[blocks.length-1]="<p>"+escapeHTML(keep.join(" "))+"</p>";
+      else blocks.pop();
+      if(blocks.length)savePage();
+      else if(opening)savePage();
+      current=carry.concat(word);
+      blocks.push('<p class="continued">'+escapeHTML(current.join(" "))+"</p>");
+      if(!fits()){
+        const first=current.shift();
+        blocks[blocks.length-1]='<p class="continued">'+escapeHTML(current.join(" "))+"</p>";
+        if(!current.length)blocks.pop();
+        savePage();
+        current=first?[first]:[];
+        if(current.length)blocks.push('<p class="continued">'+escapeHTML(first)+"</p>");
       }
-      blocks[blocks.length-1]="<p>"+escapeHTML(current.join(" "))+"</p>";
-      savePage();
-      current=[word];
-      blocks.push("<p class=\"continued\">"+escapeHTML(word)+"</p>");
-      if(!fits())savePage();
     });
   });
   if(opening||blocks.length)savePage();
