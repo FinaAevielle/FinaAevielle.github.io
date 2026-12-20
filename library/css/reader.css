@@ -116,6 +116,7 @@
 .fina-late-cover .cover-title{color:#fff0f0;text-shadow:0 2px 9px rgba(15,3,10,.55)}
 .fina-late-cover .cover-chapter{color:#f1cbd3}
 .fina-ink-drop{
+  display:none;
   position:absolute;
   z-index:0;
   display:block;
@@ -124,6 +125,7 @@
   box-shadow:inset 2px 2px 5px rgba(255,255,255,.055),0 2px 8px rgba(0,0,0,.22);
   opacity:.88;
 }
+.fina-late-cover .fina-ink-drop{display:block}
 .ink-drop-one{width:72px;height:45px;top:13%;left:8%;border-radius:58% 42% 63% 37% / 44% 54% 46% 56%;transform:rotate(-28deg)}
 .ink-drop-two{width:43px;height:68px;top:31%;right:9%;border-radius:36% 64% 42% 58% / 57% 37% 63% 43%;transform:rotate(23deg)}
 .ink-drop-three{width:88px;height:39px;bottom:23%;left:5%;border-radius:43% 57% 31% 69% / 54% 40% 60% 46%;transform:rotate(17deg)}
