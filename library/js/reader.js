@@ -31,10 +31,16 @@ function makePages(chapter,part,measure){
   let blocks=[],opening=true;
   const fits=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
   const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,partIndex:part.index,partTitle:part.title,partLabel:part.label,opening});blocks=[];opening=false;};
+  const chatPOV=part.pov||chapter.pov||"Fina";
   (part.paragraphs||[]).forEach(paragraph=>{
-    const words=formatInlineWords(String(paragraph).trim().split(/\s+/).filter(Boolean));
-    const forumQuote=/^\*{1,2}.*\*{1,2}$/.test(String(paragraph).trim());
-    const paragraphClass=forumQuote?" class=\"forum-quote\"":"";
+    const raw=String(paragraph).trim();
+    const chatMatch=raw.match(/^([A-Za-z][A-Za-z0-9 _-]{0,24}):\\s*(.*)$/);
+    const forumQuote=/^\\*{1,2}.*\\*{1,2}$/.test(raw);
+    const isChat=!!chatMatch;
+    const isSelf=isChat&&chatMatch[1].toLowerCase()===String(chatPOV).toLowerCase();
+    let words=formatInlineWords((isChat?chatMatch[2]:raw).split(/\\s+/).filter(Boolean));
+    if(isChat)words=['<span class="chat-sender">'+escapeHTML(chatMatch[1])+'</span>',...words];
+    const paragraphClass=isChat?' class="chat-message '+(isSelf?'chat-self':'chat-incoming')+'"':forumQuote?' class="forum-quote"':"";
     if(!words.length)return;
     let current=[];
     words.forEach(word=>{
@@ -63,7 +69,7 @@ function makePages(chapter,part,measure){
         if(current.length)blocks.push('<p class="continued">'+first+"</p>");
       }
     });
-  });
+  });;
   if(opening||blocks.length)savePage();
   if(!result.length)result.push({html:"<p>This part is waiting for its words.</p>",chapter:chapter.title,chapterIndex:chapter.index,partIndex:part.index,partTitle:part.title,partLabel:part.label,opening:true});
   return result;
