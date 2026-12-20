@@ -251,3 +251,59 @@
   .ink-drop-three{width:71px;height:43px}
   .ink-drop-four{width:36px;height:49px}
 }
+
+
+/* =========================================================
+   FINA — CHAPTER X ONWARDS
+   Aged charcoal cloth/leather, worn peeled corners,
+   small faded oxblood accents. No liquid or blood marks.
+   ========================================================= */
+.transition-cover.fina-ancient-cover{
+  isolation:isolate;
+  border-color:rgba(139,119,119,.46);
+  background:
+    radial-gradient(ellipse at 70% 18%,rgba(77,48,53,.2),transparent 42%),
+    radial-gradient(ellipse at 18% 83%,rgba(104,38,45,.13),transparent 38%),
+    linear-gradient(142deg,#242326 0%,#17171b 48%,#0d0e12 100%);
+  box-shadow:
+    inset 9px 0 13px rgba(220,205,196,.045),
+    inset -5px 0 15px rgba(0,0,0,.62),
+    inset 0 0 42px rgba(0,0,0,.42),
+    0 5px 16px rgba(0,0,0,.24);
+}
+.transition-cover.fina-ancient-cover:before{
+  border-color:rgba(167,151,145,.24);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.3);
+}
+.transition-cover.fina-ancient-cover:after{
+  border-color:rgba(116,75,78,.17);
+}
+.fina-ancient-cover .cover-ornament{color:#b8a9a7;text-shadow:0 1px 5px #000}
+.fina-ancient-cover .cover-author,.fina-ancient-cover .cover-bottom{color:#968889}
+.fina-ancient-cover .cover-title{color:#e1d9d6;text-shadow:0 2px 8px #000}
+.fina-ancient-cover .cover-chapter,.fina-ancient-cover .cover-subtitle{color:#aa9695}
+.fina-ancient-cover .fina-ink-drop{display:none!important;opacity:0!important;visibility:hidden!important}
+.worn-corner,.worn-spine,.worn-scratch{display:none;position:absolute;pointer-events:none}
+.fina-ancient-cover .worn-corner,.fina-ancient-cover .worn-spine,.fina-ancient-cover .worn-scratch{display:block;z-index:2}
+.worn-corner{
+  width:31px;height:31px;
+  background:linear-gradient(135deg,#090a0d 0 34%,#51484a 36% 43%,#242326 48% 100%);
+  opacity:.92;
+  filter:drop-shadow(1px 1px 1px rgba(0,0,0,.65));
+}
+.worn-corner-tl{top:0;left:0;clip-path:polygon(0 0,100% 0,79% 18%,88% 38%,62% 45%,53% 72%,28% 65%,0 100%)}
+.worn-corner-tr{top:0;right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,79% 18%,88% 38%,62% 45%,53% 72%,28% 65%,0 100%)}
+.worn-corner-bl{bottom:0;left:0;transform:scaleY(-1);clip-path:polygon(0 0,100% 0,79% 18%,88% 38%,62% 45%,53% 72%,28% 65%,0 100%)}
+.worn-corner-br{bottom:0;right:0;transform:scale(-1);clip-path:polygon(0 0,100% 0,79% 18%,88% 38%,62% 45%,53% 72%,28% 65%,0 100%)}
+.worn-spine{
+  left:7px;top:12px;bottom:12px;width:5px;
+  background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(120,76,78,.24),rgba(0,0,0,.48));
+  border-radius:3px;opacity:.75;
+}
+.worn-scratch{
+  height:2px;border-radius:4px;
+  background:linear-gradient(90deg,transparent,rgba(133,66,69,.48),rgba(192,145,139,.22),transparent);
+  opacity:.62;
+}
+.worn-scratch-one{width:44px;top:24%;right:12%;transform:rotate(-29deg)}
+.worn-scratch-two{width:34px;bottom:27%;left:13%;transform:rotate(18deg)}
