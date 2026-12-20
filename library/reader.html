@@ -9,11 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/reader.css?v=5">
+  <link rel="stylesheet" href="css/reader.css?v=6">
   <link rel="stylesheet" href="../page-motion.css?v=7">
 </head>
 <body>
   <header class="reader-topbar"><a href="index.html" class="back-link">← <span>Library</span></a><div class="reader-brand">AEVIELLE <small>READING ROOM</small></div><button id="fullscreenButton" class="tool-button" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button></header>
+  <section id="classifiedGate" class="classified-gate" hidden><div class="classified-panel">
+<p class="classified-kicker">AEVIELLE LIBRARY · RESTRICTED ARCHIVE</p><div class="classified-cover-preview"><img src="assets/classified-fina.png" alt="Blurred classified cover"><span>CLASSIFIED CONTENT : FINA</span></div>
+<h1>A private story, kept safe.</h1><p class="classified-copy">This manuscript is sealed. Sign in with the approved librarian email to open the archive.</p>
+<form id="classifiedEmailForm" class="classified-form"><label for="classifiedEmail">Librarian email</label><input id="classifiedEmail" type="email" autocomplete="email" required><button type="submit" id="classifiedSend">Send verification code</button></form>
+<form id="classifiedOtpForm" class="classified-form" hidden><label for="classifiedOtp">Six-digit verification code</label><input id="classifiedOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button type="submit" id="classifiedVerify">Unlock archive</button></form>
+<p id="classifiedStatus" class="classified-status" role="status"></p><a class="classified-back" href="index.html">← Return to the library</a></div></section>
   <main class="reader-shell">
     <div class="book-heading"><p class="eyebrow">A LITTLE WORLD OF ITS OWN</p><h1 id="bookTitle">Opening your book…</h1><p id="bookByline" class="byline">A story by Aevielle</p></div>
     <div class="reader-tools">
@@ -45,7 +51,8 @@
     </div>
   </div>
   <div class="modal-backdrop" id="tocBackdrop" hidden><section class="toc-modal" role="dialog" aria-modal="true" aria-labelledby="tocTitle"><div class="modal-heading"><div><p class="eyebrow">BETWEEN THE COVERS</p><h2 id="tocTitle">Contents</h2></div><button id="closeToc" class="tool-button" type="button" aria-label="Close contents">×</button></div><div id="tocList" class="toc-list"></div></section></div>
-  <script src="js/reader.js?v=10" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+  <script src="js/reader.js?v=11" defer></script>
   <script src="../page-motion.js?v=7"></script>
 </body>
 </html>
