@@ -156,6 +156,8 @@ async function transitionToBook(targetBookId){
   turning=true;
   const overlay=document.getElementById("chapterTransition");
   const cover=document.getElementById("transitionBook");
+  const transitionCover=document.querySelector(".transition-cover");
+  transitionCover.classList.remove("fina-late-cover","fina-transition-blend","fina-ancient-cover");
   overlay.classList.add("is-visible","book-closing");
   cover.classList.remove("book-opening","cover-slide-out","cover-slide-in","cover-slide-out-reverse","cover-slide-in-reverse");
   await wait(850);
