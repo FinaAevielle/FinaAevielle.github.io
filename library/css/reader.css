@@ -73,3 +73,14 @@
   .page-inner{line-height:1.55;}
   .page-inner p{margin-bottom:.38em;}
 }
+
+/* Soft muted red for quoted archival forum comments. */
+.page-inner p.forum-quote{
+  color:#a85f68;
+  font-style:italic;
+  border-left:2px solid #c98b91;
+  padding-left:.8em;
+  margin:.55em 0 .7em .35em;
+  text-indent:0;
+}
+.night-paper .page-inner p.forum-quote{color:#d18b93;border-left-color:#a96570;}
