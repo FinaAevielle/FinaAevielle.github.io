@@ -136,3 +136,118 @@
   .ink-drop-two{width:34px;height:54px}
   .ink-drop-three{width:68px;height:31px}
 }
+
+
+/* =========================================================
+   FINA COVER POLISH — clean typography, organic wet ink,
+   and a two-tone bridge during Part IV <-> Part V changes.
+   ========================================================= */
+.transition-cover{
+  transition:background .72s ease,border-color .72s ease,box-shadow .72s ease;
+}
+.transition-cover .cover-title{
+  position:relative;
+  z-index:3;
+  display:block;
+  flex:0 0 auto;
+  margin:0;
+  line-height:1.18;
+  transform:none;
+}
+.transition-cover .cover-author{
+  position:relative;
+  z-index:3;
+  display:block;
+  flex:0 0 auto;
+  line-height:1.2;
+}
+.transition-cover .cover-ornament{
+  position:relative;
+  z-index:3;
+  display:block;
+  flex:0 0 auto;
+  line-height:1.2;
+}
+.transition-cover .cover-bottom{
+  position:absolute!important;
+  z-index:3;
+  top:auto!important;
+  right:0;
+  bottom:32px!important;
+  left:0;
+  display:block;
+  width:100%;
+  margin:0;
+  transform:none!important;
+  text-align:center;
+  line-height:1.2;
+  pointer-events:none;
+}
+.fina-ink-drop{
+  display:block;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .72s ease,visibility .72s ease;
+  background:
+    radial-gradient(ellipse at 27% 18%,rgba(255,105,112,.9) 0%,rgba(153,30,49,.7) 10%,transparent 29%),
+    radial-gradient(ellipse at 39% 32%,#36131e 0%,#160d16 48%,#08090e 82%);
+  box-shadow:
+    inset 2px 2px 5px rgba(255,177,177,.16),
+    inset -4px -5px 8px rgba(0,0,0,.55),
+    0 3px 9px rgba(0,0,0,.35);
+  filter:blur(.25px);
+}
+.fina-ink-drop:before{
+  content:"";
+  position:absolute;
+  width:42%;
+  height:17%;
+  top:13%;
+  left:18%;
+  border-radius:50%;
+  transform:rotate(-24deg);
+  background:linear-gradient(90deg,rgba(255,196,190,.02),rgba(255,176,176,.32),rgba(255,196,190,.02));
+  filter:blur(2px);
+}
+.fina-ink-drop:after{
+  content:"";
+  position:absolute;
+  width:18%;
+  height:13%;
+  right:13%;
+  bottom:15%;
+  border-radius:50%;
+  background:rgba(205,48,62,.24);
+  filter:blur(3px);
+}
+.fina-late-cover .fina-ink-drop{
+  opacity:.9;
+  visibility:visible;
+}
+.transition-cover.fina-transition-blend{
+  background:
+    radial-gradient(ellipse at 72% 18%,rgba(100,53,112,.42),transparent 43%),
+    radial-gradient(ellipse at 18% 82%,rgba(116,39,65,.44),transparent 48%),
+    linear-gradient(145deg,#563047 0%,#43243b 44%,#20243b 100%);
+}
+.transition-cover.fina-transition-blend .fina-ink-drop{
+  opacity:.32;
+  visibility:visible;
+}
+.transition-cover.fina-transition-blend.fina-late-cover{
+  background:
+    radial-gradient(ellipse at 72% 18%,rgba(100,53,112,.58),transparent 43%),
+    radial-gradient(ellipse at 18% 82%,rgba(75,24,58,.7),transparent 48%),
+    linear-gradient(145deg,#8d2438 0%,#641a32 42%,#38172f 76%,#25172e 100%);
+}
+.ink-drop-one{width:78px;height:58px;border-radius:58% 42% 61% 39% / 39% 51% 49% 61%;transform:rotate(-31deg)}
+.ink-drop-two{width:54px;height:76px;border-radius:48% 52% 36% 64% / 61% 42% 58% 39%;transform:rotate(18deg)}
+.ink-drop-three{width:91px;height:55px;border-radius:39% 61% 53% 47% / 56% 35% 65% 44%;transform:rotate(13deg)}
+.ink-drop-four{width:46px;height:62px;border-radius:57% 43% 65% 35% / 39% 57% 43% 61%;transform:rotate(-17deg)}
+.ink-drop-five{width:29px;height:31px;border-radius:46% 54% 31% 69% / 55% 39% 61% 45%}
+@media(max-width:650px){
+  .ink-drop-one{width:61px;height:45px}
+  .ink-drop-two{width:43px;height:59px}
+  .ink-drop-three{width:71px;height:43px}
+  .ink-drop-four{width:36px;height:49px}
+}
