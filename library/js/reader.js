@@ -90,7 +90,13 @@ function buildPages(){
     const parts=chapter.parts||[{title:chapter.title,paragraphs:chapter.paragraphs||[]}];
     parts.forEach((part,partIndex)=>{
       part.index=partIndex;
-      part.label="PART "+["I","II","III","IV","V","VI"][partIndex];
+      const roman=n=>{
+        const values=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+        let value=n,result="";
+        for(const [amount,symbol] of values)while(value>=amount){result+=symbol;value-=amount;}
+        return result;
+      };
+      part.label="PART "+roman(partIndex+1);
       pages.push(...makePages(chapter,part,measure));
     });
   });
@@ -137,8 +143,9 @@ function render(){
   // not only animated page-turn transitions.
   const transitionCover=document.querySelector(".transition-cover");
   const finaBook=bookId==="fina-at-ten"||bookId==="classified-content-fina"||isPrivateBook;
-  const chapterNumber=Number(current?.chapterIndex)+1;
-  const currentEra=!finaBook?"original":chapterNumber>=10?"ancient":chapterNumber>=5?"crimson":"original";
+  // The manuscript's I–IX sequence is stored as partIndex, not chapterIndex.
+  const partNumber=Number(current?.partIndex)+1;
+  const currentEra=!finaBook?"original":partNumber>=10?"ancient":partNumber>=5?"crimson":"original";
   transitionCover.classList.toggle("fina-late-cover",currentEra==="crimson");
   transitionCover.classList.toggle("fina-ancient-cover",currentEra==="ancient");
   if(currentEra==="original")transitionCover.classList.remove("fina-transition-blend");
@@ -218,8 +225,9 @@ async function transitionToChapter(targetIndex,direction=1){
   const isFinaManuscript=bookId==="fina-at-ten"||bookId==="classified-content-fina"||isPrivateBook;
   const coverEra=page=>{
     if(!isFinaManuscript||!page)return "original";
-    if(Number(page.chapterIndex)>=9)return "ancient";
-    if(Number(page.chapterIndex)>=4)return "crimson";
+    const partNumber=Number(page.partIndex)+1;
+    if(partNumber>=10)return "ancient";
+    if(partNumber>=5)return "crimson";
     return "original";
   };
   const sourceEra=coverEra(pages[pageIndex]);
