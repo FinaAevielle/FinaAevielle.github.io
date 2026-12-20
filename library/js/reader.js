@@ -204,10 +204,11 @@ async function transitionToChapter(targetIndex,direction=1){
   const cover=document.getElementById("transitionBook");
   const transitionCover=document.querySelector(".transition-cover");
   const isFinaManuscript=bookId==="fina-at-ten"||bookId==="classified-content-fina"||isPrivateBook;
-  const sourceIsLate=isFinaManuscript&&Number(pages[pageIndex]?.partIndex)>=4;
-  const targetIsLate=isFinaManuscript&&Number(pages[targetIndex]?.partIndex)>=4;
+  const isLateFinaPart=page=>isFinaManuscript&&Number.isInteger(Number(page?.partIndex))&&Number(page.partIndex)>=4;
+  const sourceIsLate=isLateFinaPart(pages[pageIndex]);
+  const targetIsLate=isLateFinaPart(pages[targetIndex]);
+  transitionCover.classList.remove("fina-late-cover","fina-transition-blend");
   transitionCover.classList.toggle("fina-late-cover",sourceIsLate);
-  transitionCover.classList.remove("fina-transition-blend");
   document.getElementById("transitionTitle").textContent=book.title;
   overlay.classList.add("is-visible","book-closing");
   cover.classList.remove("book-opening","cover-slide-out","cover-slide-in","cover-slide-out-reverse","cover-slide-in-reverse");
@@ -226,6 +227,8 @@ async function transitionToChapter(targetIndex,direction=1){
   cover.classList.add("book-opening");
   await wait(850);
   pageIndex=targetIndex;
+  transitionCover.classList.remove("fina-transition-blend");
+  transitionCover.classList.toggle("fina-late-cover",isLateFinaPart(pages[pageIndex]));
   render();
   overlay.classList.remove("is-visible","book-closing");
   cover.classList.remove("book-opening");
