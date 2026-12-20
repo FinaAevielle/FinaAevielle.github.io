@@ -10,6 +10,21 @@ let book=null,pages=[],pageIndex=0,fontSize=15,turning=false;
 let progressKey="aevielle-library-progress-"+bookId;
 const isMobile=()=>window.matchMedia("(max-width: 650px)").matches;
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function formatInlineWords(words){
+  let active=null;
+  return words.map(raw=>{
+    let word=raw, opening=null, closing=false;
+    if(word.startsWith("**")){opening="strong";word=word.slice(2);}
+    else if(word.startsWith("*")){opening="em";word=word.slice(1);}
+    if(word.endsWith("**")){closing=true;word=word.slice(0,-2);}
+    else if(word.endsWith("*")){closing=true;word=word.slice(0,-1);}
+    if(opening)active=opening;
+    const safe=escapeHTML(word);
+    const output=active==="strong"?"<strong>"+safe+"</strong>":active==="em"?"<em>"+safe+"</em>":safe;
+    if(closing)active=null;
+    return output;
+  });
+}
 function makePages(chapter,part,measure){
   const result=[];
   const openingHTML='<p class="chapter-kicker">CHAPTER '+String(chapter.index+1).padStart(2,"0")+' · '+escapeHTML(part.label)+'</p><h2>'+escapeHTML(chapter.title)+'</h2>';
@@ -17,33 +32,35 @@ function makePages(chapter,part,measure){
   const fits=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
   const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,partIndex:part.index,partTitle:part.title,partLabel:part.label,opening});blocks=[];opening=false;};
   (part.paragraphs||[]).forEach(paragraph=>{
-    const words=String(paragraph).trim().split(/\s+/).filter(Boolean);
+    const words=formatInlineWords(String(paragraph).trim().split(/\s+/).filter(Boolean));
+    const forumQuote=/^\*{1,2}.*\*{1,2}$/.test(String(paragraph).trim());
+    const paragraphClass=forumQuote?" class=\"forum-quote\"":"";
     if(!words.length)return;
     let current=[];
     words.forEach(word=>{
       if(!current.length){
-        blocks.push("<p>"+escapeHTML(word)+"</p>");
+        blocks.push("<p"+paragraphClass+">"+word+"</p>");
         if(fits()){current=[word];return;}
         blocks.pop();
         if(blocks.length)savePage();
-        blocks.push("<p>"+escapeHTML(word)+"</p>");
+        blocks.push("<p"+paragraphClass+">"+word+"</p>");
         if(fits())current=[word];else{savePage();current=[];}
         return;
       }
       const candidate=current.concat(word);
-      blocks[blocks.length-1]="<p>"+escapeHTML(candidate.join(" "))+"</p>";
+      blocks[blocks.length-1]="<p"+paragraphClass+">"+candidate.join(" ")+"</p>";
       if(fits()){current=candidate;return;}
       const carryCount=Math.min(3,current.length),carry=current.slice(-carryCount),keep=current.slice(0,-carryCount);
-      if(keep.length)blocks[blocks.length-1]="<p>"+escapeHTML(keep.join(" "))+"</p>";else blocks.pop();
+      if(keep.length)blocks[blocks.length-1]="<p"+paragraphClass+">"+keep.join(" ")+"</p>";else blocks.pop();
       if(blocks.length)savePage();else if(opening)savePage();
       current=carry.concat(word);
-      blocks.push('<p class="continued">'+escapeHTML(current.join(" "))+"</p>");
+      blocks.push('<p class="continued">'+current.join(" ")+"</p>");
       if(!fits()){
         const first=current.shift();
-        blocks[blocks.length-1]='<p class="continued">'+escapeHTML(current.join(" "))+"</p>";
+        blocks[blocks.length-1]='<p class="continued">'+current.join(" ")+"</p>";
         if(!current.length)blocks.pop();
         savePage();current=first?[first]:[];
-        if(current.length)blocks.push('<p class="continued">'+escapeHTML(first)+"</p>");
+        if(current.length)blocks.push('<p class="continued">'+first+"</p>");
       }
     });
   });
