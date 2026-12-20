@@ -10,13 +10,13 @@
       "status": "Design preview"
     },
     {
-      "id": "classified-content-fina",
-      "title": "Classified Content : Fina",
+      "id": "fina-at-ten",
+      "title": "Fina",
       "genre": "Other",
-      "description": "A sealed private archive. Its contents are restricted and are not part of the public reading collection.",
-      "coverLine": "CLASSIFIED CONTENT : FINA",
-      "coverTone": "lavender",
-      "status": "Sealed · Restricted",
+      "description": "A private manuscript in progress. This reading-room preview is reserved for the librarian.",
+      "coverLine": "A PRIVATE MANUSCRIPT",
+      "coverTone": "navy",
+      "status": "Draft · Owner only",
       "classified": true
     }
   ]

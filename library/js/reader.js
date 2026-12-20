@@ -300,8 +300,8 @@ let touchStart=0;
 spread.addEventListener("touchstart",event=>{touchStart=event.changedTouches[0].clientX;},{passive:true});
 spread.addEventListener("touchend",event=>{const delta=event.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>45)turn(delta<0?1:-1);},{passive:true});
 window.addEventListener("resize",render);
-const PRIVATE_BOOK_ID="the-little-things-we-keep",SUPABASE_URL="https://sbbgsetdxehjxzwozrta.supabase.co",SUPABASE_KEY="sb_publishable_xTOONVVg1cdGeFi6MQOz5g_IEv0YiI2";
-const isPrivateBook=bookId===PRIVATE_BOOK_ID||bookId==="classified-content-fina";
+const PRIVATE_BOOK_ID=bookId,SUPABASE_URL="https://sbbgsetdxehjxzwozrta.supabase.co",SUPABASE_KEY="sb_publishable_xTOONVVg1cdGeFi6MQOz5g_IEv0YiI2";
+const isPrivateBook=bookId==="fina-at-ten"||bookId==="classified-content-fina";
 const gate=document.getElementById("classifiedGate"),loginButton=document.getElementById("classifiedGitHubLogin"),statusLine=document.getElementById("classifiedStatus");
 let supabaseClient=null;
 function gateStatus(message,error=false){statusLine.textContent=message;statusLine.classList.toggle("is-error",error);}
@@ -355,7 +355,7 @@ if(!window.supabase){
   loginButton.addEventListener("click",async()=>{
     loginButton.disabled=true;
     gateStatus("Connecting to GitHub…");
-    const {error}=await supabaseClient.auth.signInWithOAuth({provider:"github",options:{redirectTo:new URL("reader.html", "https://finaaevielle.github.io/library/").href,scopes:"read:user user:email"}});
+    const {error}=await supabaseClient.auth.signInWithOAuth({provider:"github",options:{redirectTo:window.location.href,scopes:"read:user user:email"}});
     if(error){loginButton.disabled=false;gateStatus("GitHub sign-in could not start. Please try again.",true);}
   });
   loadReader().catch(()=>showGate("The Reading Room could not be reached. Please try again.",true));
