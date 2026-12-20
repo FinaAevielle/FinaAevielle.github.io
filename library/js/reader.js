@@ -204,11 +204,17 @@ async function transitionToChapter(targetIndex,direction=1){
   const cover=document.getElementById("transitionBook");
   const transitionCover=document.querySelector(".transition-cover");
   const isFinaManuscript=bookId==="fina-at-ten"||bookId==="classified-content-fina"||isPrivateBook;
-  const isLateFinaPart=page=>isFinaManuscript&&Number.isInteger(Number(page?.partIndex))&&Number(page.partIndex)>=4;
-  const sourceIsLate=isLateFinaPart(pages[pageIndex]);
-  const targetIsLate=isLateFinaPart(pages[targetIndex]);
-  transitionCover.classList.remove("fina-late-cover","fina-transition-blend");
-  transitionCover.classList.toggle("fina-late-cover",sourceIsLate);
+  const coverEra=page=>{
+    if(!isFinaManuscript||!page)return "original";
+    if(Number(page.chapterIndex)>=9)return "ancient";
+    if(Number(page.chapterIndex)>=4)return "crimson";
+    return "original";
+  };
+  const sourceEra=coverEra(pages[pageIndex]);
+  const targetEra=coverEra(pages[targetIndex]);
+  transitionCover.classList.remove("fina-late-cover","fina-transition-blend","fina-ancient-cover");
+  transitionCover.classList.toggle("fina-late-cover",sourceEra==="crimson");
+  transitionCover.classList.toggle("fina-ancient-cover",sourceEra==="ancient");
   document.getElementById("transitionTitle").textContent=book.title;
   overlay.classList.add("is-visible","book-closing");
   cover.classList.remove("book-opening","cover-slide-out","cover-slide-in","cover-slide-out-reverse","cover-slide-in-reverse");
@@ -217,10 +223,11 @@ async function transitionToChapter(targetIndex,direction=1){
   cover.classList.add(direction>0?"cover-slide-out":"cover-slide-out-reverse");
   await wait(650);
   cover.classList.remove("cover-slide-out","cover-slide-out-reverse");
-  if(sourceIsLate!==targetIsLate)transitionCover.classList.add("fina-transition-blend");
+  if((sourceEra==="original"&&targetEra==="crimson")||(sourceEra==="crimson"&&targetEra==="original"))transitionCover.classList.add("fina-transition-blend");
   cover.classList.add(direction>0?"cover-slide-in":"cover-slide-in-reverse");
   await wait(80);
-  transitionCover.classList.toggle("fina-late-cover",targetIsLate);
+  transitionCover.classList.toggle("fina-late-cover",targetEra==="crimson");
+  transitionCover.classList.toggle("fina-ancient-cover",targetEra==="ancient");
   await wait(620);
   transitionCover.classList.remove("fina-transition-blend");
   cover.classList.remove("cover-slide-in","cover-slide-in-reverse");
@@ -228,7 +235,9 @@ async function transitionToChapter(targetIndex,direction=1){
   await wait(850);
   pageIndex=targetIndex;
   transitionCover.classList.remove("fina-transition-blend");
-  transitionCover.classList.toggle("fina-late-cover",isLateFinaPart(pages[pageIndex]));
+  const finalEra=coverEra(pages[pageIndex]);
+  transitionCover.classList.toggle("fina-late-cover",finalEra==="crimson");
+  transitionCover.classList.toggle("fina-ancient-cover",finalEra==="ancient");
   render();
   overlay.classList.remove("is-visible","book-closing");
   cover.classList.remove("book-opening");
