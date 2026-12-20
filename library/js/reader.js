@@ -19,7 +19,7 @@ function formatInlineWords(words){
       if(token==="[[red]]"){red=true;return "";}
       if(token==="[[/red]]"){red=false;return "";}
       let output=escapeHTML(token);
-      if(red)output='<span class="inline-red">'+output+'</span>';
+      if(red)output='<span style="color:#c65b70;">'+output+'</span>';
       if(bold)output="<strong>"+output+"</strong>";
       if(italic)output="<em>"+output+"</em>";
       return output;
