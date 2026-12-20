@@ -132,6 +132,16 @@ function previousPartEnd(page){
 function render(){
   const mobile=isMobile();
   const current=pages[pageIndex];
+  // Always derive the cover skin from the page currently displayed.
+  // This also covers direct Contents navigation and initial saved progress,
+  // not only animated page-turn transitions.
+  const transitionCover=document.querySelector(".transition-cover");
+  const finaBook=bookId==="fina-at-ten"||bookId==="classified-content-fina"||isPrivateBook;
+  const chapterNumber=Number(current?.chapterIndex)+1;
+  const currentEra=!finaBook?"original":chapterNumber>=10?"ancient":chapterNumber>=5?"crimson":"original";
+  transitionCover.classList.toggle("fina-late-cover",currentEra==="crimson");
+  transitionCover.classList.toggle("fina-ancient-cover",currentEra==="ancient");
+  if(currentEra==="original")transitionCover.classList.remove("fina-transition-blend");
   const left=mobile?null:current;
   const candidate=pages[mobile?pageIndex:pageIndex+1];
   const right=candidate&&(!left||(candidate.chapterIndex===left.chapterIndex&&candidate.partIndex===left.partIndex))?candidate:null;
