@@ -217,7 +217,7 @@ async function transitionToChapter(targetIndex,direction=1){
   cover.classList.add(direction>0?"cover-slide-out":"cover-slide-out-reverse");
   await wait(650);
   cover.classList.remove("cover-slide-out","cover-slide-out-reverse");
-  transitionCover.classList.add("fina-transition-blend");
+  if(sourceIsLate!==targetIsLate)transitionCover.classList.add("fina-transition-blend");
   cover.classList.add(direction>0?"cover-slide-in":"cover-slide-in-reverse");
   await wait(80);
   transitionCover.classList.toggle("fina-late-cover",targetIsLate);
