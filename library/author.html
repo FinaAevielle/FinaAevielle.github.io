@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d31"><title>Author's Room — Aevielle Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/library.css"><link rel="stylesheet" href="css/author.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script src="js/author.js" defer></script>
+</head>
+<body><div class="starfield" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✧</span><span>AEVIELLE <small>AUTHOR'S ROOM</small></span></a><nav><a href="index.html">← Library</a><a href="reader.html?book=classified-content-fina">Reading room</a><button id="logoutButton" class="quiet-button" hidden>Sign out</button></nav></header>
+<main class="author-shell">
+<section class="author-hero"><p class="eyebrow">✦ THE LIBRARIAN'S PRIVATE DESK ✦</p><h1>A room for the words<br><em>still becoming.</em></h1><p>Read, revise, collect thoughts, and keep every little change safe.</p></section>
+<section id="authGate" class="author-panel auth-panel"><p class="eyebrow">RESTRICTED ARCHIVE</p><h2>Welcome back, librarian.</h2><p>This workspace is private to the authorised GitHub account.</p><button id="loginButton" class="primary-button">Continue with GitHub</button><p id="authStatus" class="status-line" role="status"></p></section>
+<section id="workspace" hidden>
+<div class="work-heading"><div><p class="eyebrow">YOUR MANUSCRIPT</p><h2 id="bookTitle">The Little Things We Keep</h2><p id="saveStatus" class="status-line">Loading your manuscript…</p></div><div class="work-actions"><button id="saveButton" class="primary-button">Save changes</button><button id="backupButton" class="secondary-button">Download backup</button></div></div>
+<div class="work-grid">
+<aside class="author-panel navigation-panel"><p class="eyebrow">CONTENTS</p><label>Chapter<select id="chapterSelect"></select></label><label>Part<select id="partSelect"></select></label><div class="outline-count" id="partStats"></div><button id="addPartButton" class="secondary-button full-button">＋ Add a Part</button></aside>
+<section class="author-panel editor-panel"><div class="panel-heading"><div><p class="eyebrow">MANUSCRIPT EDITOR</p><h2 id="partTitle">Part I</h2></div><button id="addParagraphButton" class="secondary-button">＋ Paragraph</button></div><div id="paragraphEditor" class="paragraph-editor"></div></section>
+<aside class="author-panel review-panel"><p class="eyebrow">MARGINALIA</p><h2>Reviews & ideas</h2><p class="muted">Keep notes tied to the chapter and part you're working on.</p><label>Note type<select id="reviewCategory"><option value="review">Review</option><option value="idea">New idea</option><option value="continuity">Continuity</option><option value="character">Character</option><option value="revision">Revision task</option></select></label><textarea id="reviewInput" rows="4" placeholder="A thought worth keeping…"></textarea><button id="addReviewButton" class="secondary-button full-button">Add note</button><div id="reviewList" class="review-list"></div></aside>
+</div>
+<div class="author-footer"><span>♡ Every revision deserves a safe place.</span><span id="lastSaved"></span></div>
+</section></main></body></html>
