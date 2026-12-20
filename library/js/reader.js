@@ -202,6 +202,9 @@ async function transitionToChapter(targetIndex,direction=1){
   turning=true;
   const overlay=document.getElementById("chapterTransition");
   const cover=document.getElementById("transitionBook");
+  const transitionCover=document.querySelector(".transition-cover");
+  const lateFinaChapter=pages[targetIndex]?.chapterIndex>=4;
+  transitionCover.classList.toggle("fina-late-cover",(bookId==="fina-at-ten"||bookId==="classified-content-fina")&&lateFinaChapter);
   document.getElementById("transitionTitle").textContent=book.title;
   overlay.classList.add("is-visible","book-closing");
   cover.classList.remove("book-opening","cover-slide-out","cover-slide-in");
