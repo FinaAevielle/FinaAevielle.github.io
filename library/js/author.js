@@ -35,7 +35,7 @@ async function start(){
  if(readError||!data?.manuscript){$("authGate").hidden=false;$("authStatus").textContent="This GitHub account is not authorised.";await client.auth.signOut();return;}
  manuscript=data.manuscript;$("authGate").hidden=true;$("workspace").hidden=false;$("logoutButton").hidden=false;$("bookTitle").textContent=manuscript.title;fillSelectors();await loadReviews();status("Manuscript loaded · all five Parts are here.");
 }
-$("loginButton").onclick=async()=>{ $("loginButton").disabled=true;$("authStatus").textContent="Connecting to GitHub…";const {error}=await client.auth.signInWithOAuth({provider:"github",options:{redirectTo:location.href,scopes:"read:user user:email"}});if(error){$("loginButton").disabled=false;$("authStatus").textContent=error.message;}};
+$("loginButton").onclick=async()=>{ $("loginButton").disabled=true;$("authStatus").textContent="Connecting to GitHub…";const {error}=await client.auth.signInWithOAuth({provider:"github",options:{redirectTo:new URL('author.html', 'https://finaaevielle.github.io/library/').href,scopes:"read:user user:email"}});if(error){$("loginButton").disabled=false;$("authStatus").textContent=error.message;}};
 $("logoutButton").onclick=async()=>{if(dirty&&!confirm("You have unsaved changes. Sign out anyway?"))return;await client.auth.signOut();location.reload();};
 $("chapterSelect").onchange=()=>{chapterIndex=Number($("chapterSelect").value);partIndex=0;fillParts();};
 $("partSelect").onchange=()=>{partIndex=Number($("partSelect").value);renderPart();};
