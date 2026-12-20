@@ -16,9 +16,8 @@
   <header class="reader-topbar"><a href="index.html" class="back-link">← <span>Library</span></a><div class="reader-brand">AEVIELLE <small>READING ROOM</small></div><button id="fullscreenButton" class="tool-button" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button></header>
   <section id="classifiedGate" class="classified-gate" hidden><div class="classified-panel">
 <p class="classified-kicker">AEVIELLE LIBRARY · RESTRICTED ARCHIVE</p><div class="classified-cover-preview"><img src="assets/classified-fina.png" alt="Blurred classified cover"><span>CLASSIFIED CONTENT : FINA</span></div>
-<h1>A private story, kept safe.</h1><p class="classified-copy">This manuscript is sealed. Sign in with the approved librarian email to open the archive.</p>
-<form id="classifiedEmailForm" class="classified-form"><label for="classifiedEmail">Librarian email</label><input id="classifiedEmail" type="email" autocomplete="email" required><button type="submit" id="classifiedSend">Send verification code</button></form>
-<form id="classifiedOtpForm" class="classified-form" hidden><label for="classifiedOtp">Six-digit verification code</label><input id="classifiedOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button type="submit" id="classifiedVerify">Unlock archive</button></form>
+<h1>A private story, kept safe.</h1><p class="classified-copy">This manuscript is sealed. Only the authorised GitHub librarian account can open the archive.</p>
+<div class="classified-form"><button type="button" id="classifiedGitHubLogin">Continue with GitHub</button></div>
 <p id="classifiedStatus" class="classified-status" role="status"></p><a class="classified-back" href="index.html">← Return to the library</a></div></section>
   <main class="reader-shell">
     <div class="book-heading"><p class="eyebrow">A LITTLE WORLD OF ITS OWN</p><h1 id="bookTitle">Opening your book…</h1><p id="bookByline" class="byline">A story by Aevielle</p></div>
