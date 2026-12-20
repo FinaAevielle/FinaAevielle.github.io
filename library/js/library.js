@@ -28,7 +28,7 @@ function render(){
     return;
   }
   grid.innerHTML=visible.map(book=>{
-    const action=book.classified?'<span class="sealed-action">Access restricted <span aria-hidden="true">⌑</span></span>':'<a href="reader.html?book='+encodeURIComponent(book.id)+'">Open book ↗</a>';
+    const action=book.classified?'<a class="sealed-action" href="reader.html?book=classified-content-fina">Request access <span aria-hidden="true">⌑</span></a>':'<a href="reader.html?book='+encodeURIComponent(book.id)+'">Open book ↗</a>';
     return '<article class="book-card'+(book.classified?' classified-card':'')+'">'+coverMarkup(book)+'<div class="book-meta"><span class="genre">'+escapeHTML(book.genre||"Other")+'</span><h3>'+escapeHTML(book.title)+'</h3><p>'+escapeHTML(book.description||"A story waiting to be discovered.")+'</p><div class="book-actions"><span>'+escapeHTML(book.status||"Available")+'</span>'+action+'</div></div></article>';
   }).join("");
 

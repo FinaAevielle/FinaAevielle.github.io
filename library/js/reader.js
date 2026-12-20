@@ -300,14 +300,39 @@ let touchStart=0;
 spread.addEventListener("touchstart",event=>{touchStart=event.changedTouches[0].clientX;},{passive:true});
 spread.addEventListener("touchend",event=>{const delta=event.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>45)turn(delta<0?1:-1);},{passive:true});
 window.addEventListener("resize",render);
-fetch("data/"+encodeURIComponent(bookId)+".json?v=3", {cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("Book not found");return response.json();}).then(data=>{
-  book=data;document.title=data.title+" — Aevielle Library";
-  document.getElementById("bookTitle").textContent=data.title;
-  document.getElementById("bookByline").textContent=(data.author||"Aevielle")+" · "+(data.year||"");
-  buildPages();
-}).catch(()=>{
-  document.getElementById("bookTitle").textContent="A quiet shelf";
-  document.getElementById("bookByline").textContent="This book could not be found.";
-  leftPage.innerHTML="";rightPage.innerHTML="<p>Return to the library and choose a story from the shelves. ♡</p>";
-  previousButton.disabled=true;nextButton.disabled=true;
-});
+const PRIVATE_BOOK_ID="the-little-things-we-keep",SUPABASE_URL="https://sbbgsetdxehjxzwozrta.supabase.co",SUPABASE_KEY="sb_publishable_xTOONVVg1cdGeFi6MQOz5g_IEv0YiI2";
+const isPrivateBook=bookId===PRIVATE_BOOK_ID||bookId==="classified-content-fina",gate=document.getElementById("classifiedGate"),loginButton=document.getElementById("classifiedGitHubLogin"),statusLine=document.getElementById("classifiedStatus");
+let supabaseClient=null;
+function gateStatus(message,error=false){statusLine.textContent=message;statusLine.classList.toggle("is-error",error);}
+function showBook(data){book=data;bookId=data.id||PRIVATE_BOOK_ID;progressKey="aevielle-library-progress-"+bookId;gate.hidden=true;document.querySelector(".reader-shell").hidden=false;document.title=data.title+" — Aevielle Library";document.getElementById("bookTitle").textContent=data.title;document.getElementById("bookByline").textContent=(data.author||"Aevielle")+" · "+(data.year||"");document.getElementById("transitionTitle").textContent=data.title;buildPages();}
+async function loadPrivate(){
+  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session){gate.hidden=false;document.querySelector(".reader-shell").hidden=true;return;}
+  const {data,error}=await supabaseClient.from("private_manuscripts").select("manuscript").eq("book_id",PRIVATE_BOOK_ID).single();
+  if(error||!data?.manuscript){
+    await supabaseClient.auth.signOut();
+    gate.hidden=false;document.querySelector(".reader-shell").hidden=true;
+    gateStatus("This GitHub account is not authorised to open the archive.",true);
+    return;
+  }
+  showBook(data.manuscript);
+}
+if(isPrivateBook){
+  bookId=PRIVATE_BOOK_ID;
+  document.querySelector(".reader-shell").hidden=true;
+  gate.hidden=false;
+  if(!window.supabase){gateStatus("Secure sign-in could not load. Please refresh.",true);}
+  else{
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    loginButton.addEventListener("click",async()=>{
+      loginButton.disabled=true;
+      gateStatus("Connecting to GitHub…");
+      const {error}=await supabaseClient.auth.signInWithOAuth({provider:"github",options:{redirectTo:window.location.href,scopes:"read:user user:email"}});
+      if(error){loginButton.disabled=false;gateStatus("GitHub sign-in could not start. Please try again.",true);}
+    });
+    loadPrivate().catch(()=>gateStatus("The archive could not be reached. Please try again.",true));
+  }
+}else{
+  fetch("data/"+encodeURIComponent(bookId)+".json?v=3",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(showBook).catch(()=>{document.getElementById("bookTitle").textContent="A quiet shelf";document.getElementById("bookByline").textContent="This book could not be found.";leftPage.innerHTML="";rightPage.innerHTML="<p>Return to the library and choose a story from the shelves. ♡</p>";previousButton.disabled=true;nextButton.disabled=true;});
+}
