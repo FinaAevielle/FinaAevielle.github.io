@@ -34,11 +34,11 @@ function makePages(chapter,part,measure){
   const chatPOV=part.pov||chapter.pov||"Fina";
   (part.paragraphs||[]).forEach(paragraph=>{
     const raw=String(paragraph).trim();
-    const chatMatch=raw.match(/^([A-Za-z][A-Za-z0-9 _-]{0,24}):\\s*(.*)$/);
-    const forumQuote=/^\\*{1,2}.*\\*{1,2}$/.test(raw);
+    const chatMatch=raw.match(/^([A-Za-z][A-Za-z0-9 _-]{0,24}):\s*(.*)$/);
+    const forumQuote=/^\*{1,2}.*\*{1,2}$/.test(raw);
     const isChat=!!chatMatch;
     const isSelf=isChat&&chatMatch[1].toLowerCase()===String(chatPOV).toLowerCase();
-    let words=formatInlineWords((isChat?chatMatch[2]:raw).split(/\\s+/).filter(Boolean));
+    let words=formatInlineWords((isChat?chatMatch[2]:raw).split(/\s+/).filter(Boolean));
     if(isChat)words=['<span class="chat-sender">'+escapeHTML(chatMatch[1])+'</span>',...words];
     const paragraphClass=isChat?' class="chat-message '+(isSelf?'chat-self':'chat-incoming')+'"':forumQuote?' class="forum-quote"':"";
     if(!words.length)return;
