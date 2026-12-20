@@ -34,7 +34,7 @@ function makePages(chapter,part,measure){
   const chatPOV=part.pov||chapter.pov||"Fina";
   (part.paragraphs||[]).forEach(paragraph=>{
     const raw=String(paragraph).trim();
-    const chatMatch=raw.match(/^([A-Za-z][A-Za-z0-9 _-]{0,24}):\s*(.*)$/);
+    const chatMatch=raw.match(/^([A-Za-z][A-Za-z _-]{0,24}):\s+(\S.*)$/);
     const forumQuote=/^\*{1,2}.*\*{1,2}$/.test(raw);
     const isChat=!!chatMatch;
     const isSelf=isChat&&chatMatch[1].toLowerCase()===String(chatPOV).toLowerCase();
