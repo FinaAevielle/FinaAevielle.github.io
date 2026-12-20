@@ -32,7 +32,9 @@ function makePages(chapter,part,measure){
   const fits=()=>{measure.innerHTML=(opening?openingHTML:"")+blocks.join("");return measure.scrollHeight<=measure.clientHeight+1;};
   const savePage=()=>{if(opening||blocks.length)result.push({html:blocks.join(""),chapter:chapter.title,chapterIndex:chapter.index,partIndex:part.index,partTitle:part.title,partLabel:part.label,opening});blocks=[];opening=false;};
   (part.paragraphs||[]).forEach(paragraph=>{
-    const words=String(paragraph).trim().split(/\s+/).filter(Boolean);
+    const words=formatInlineWords(String(paragraph).trim().split(/\s+/).filter(Boolean));
+    const forumQuote=/^\*{1,2}.*\*{1,2}$/.test(String(paragraph).trim());
+    const paragraphClass=forumQuote?" class=\"forum-quote\"":"";
     if(!words.length)return;
     let current=[];
     words.forEach(word=>{
