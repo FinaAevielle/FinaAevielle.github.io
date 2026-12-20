@@ -7,7 +7,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
 function coverMarkup(book){
   if(book.classified){
-    return '<div class="cover classified-cover" aria-label="Classified Content Fina — sealed artwork"><img src="assets/classified-fina.png" alt="A deliberately blurred, sealed artwork teaser" loading="lazy"><span class="classified-stamp">CLASSIFIED CONTENT : FINA</span></div>';
+    return '<div class="cover classified-cover" aria-label="Fina — private manuscript preview"><img src="assets/classified-fina.png" alt="A deliberately blurred, sealed artwork teaser" loading="lazy"><span class="classified-stamp">PRIVATE MANUSCRIPT : FINA</span></div>';
   }
   if(book.coverStyle==="little-things"){
     return '<div class="cover little-things-cover" role="img" aria-label="The Little Things We Keep book cover"><img class="ltc-image" src="assets/little-things-we-keep-cover.png" alt="" loading="lazy"><span class="ltc-stars" aria-hidden="true">✦　·　☾　·　✧</span><span class="ltc-library-mark" aria-hidden="true">✧ AEVIELLE LIBRARY ✧</span><span class="ltc-title">The Little<br><em>Things</em> We Keep</span><span class="ltc-byline">A STORY BY AEVIELLE</span><span class="ltc-bottom-star">✧　☾　✧</span></div>';
@@ -28,7 +28,7 @@ function render(){
     return;
   }
   grid.innerHTML=visible.map(book=>{
-    const action=book.classified?'<a class="sealed-action" href="reader.html?book=classified-content-fina">Request access <span aria-hidden="true">⌑</span></a>':'<a href="reader.html?book='+encodeURIComponent(book.id)+'">Open book ↗</a>';
+    const action=book.classified?'<a class="sealed-action" href="reader.html?book='+encodeURIComponent(book.id)+'">Request access <span aria-hidden="true">⌑</span></a>':'<a href="reader.html?book='+encodeURIComponent(book.id)+'">Open book ↗</a>';
     return '<article class="book-card'+(book.classified?' classified-card':'')+'">'+coverMarkup(book)+'<div class="book-meta"><span class="genre">'+escapeHTML(book.genre||"Other")+'</span><h3>'+escapeHTML(book.title)+'</h3><p>'+escapeHTML(book.description||"A story waiting to be discovered.")+'</p><div class="book-actions"><span>'+escapeHTML(book.status||"Available")+'</span>'+action+'</div></div></article>';
   }).join("");
 
