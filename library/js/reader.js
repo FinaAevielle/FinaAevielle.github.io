@@ -11,18 +11,19 @@ let progressKey="aevielle-library-progress-"+bookId;
 const isMobile=()=>window.matchMedia("(max-width: 650px)").matches;
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function formatInlineWords(words){
-  let active=null;
+  let bold=false,italic=false,red=false;
   return words.map(raw=>{
-    let word=raw, opening=null, closing=false;
-    if(word.startsWith("**")){opening="strong";word=word.slice(2);}
-    else if(word.startsWith("*")){opening="em";word=word.slice(1);}
-    if(word.endsWith("**")){closing=true;word=word.slice(0,-2);}
-    else if(word.endsWith("*")){closing=true;word=word.slice(0,-1);}
-    if(opening)active=opening;
-    const safe=escapeHTML(word);
-    const output=active==="strong"?"<strong>"+safe+"</strong>":active==="em"?"<em>"+safe+"</em>":safe;
-    if(closing)active=null;
-    return output;
+    return raw.split(/(\\[\\[red\\]\\]|\\[\\[\\/red\\]\\]|\\*\\*|\\*)/g).filter(Boolean).map(token=>{
+      if(token==="**"){bold=!bold;return "";}
+      if(token==="*"){italic=!italic;return "";}
+      if(token==="[[red]]"){red=true;return "";}
+      if(token==="[[/red]]"){red=false;return "";}
+      let output=escapeHTML(token);
+      if(red)output='<span class="inline-red">'+output+'</span>';
+      if(bold)output="<strong>"+output+"</strong>";
+      if(italic)output="<em>"+output+"</em>";
+      return output;
+    }).join("");
   });
 }
 function makePages(chapter,part,measure){
