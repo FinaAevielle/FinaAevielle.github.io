@@ -355,7 +355,7 @@ if(!window.supabase){
   loginButton.addEventListener("click",async()=>{
     loginButton.disabled=true;
     gateStatus("Connecting to GitHub…");
-    const {error}=await supabaseClient.auth.signInWithOAuth({provider:"github",options:{redirectTo:new URL("reader.html", "https://finaaevielle.github.io/library/").href,scopes:"read:user user:email"}});
+    const {error}=await supabaseClient.auth.signInWithOAuth({provider:"github",options:{redirectTo:window.location.href,scopes:"read:user user:email"}});
     if(error){loginButton.disabled=false;gateStatus("GitHub sign-in could not start. Please try again.",true);}
   });
   loadReader().catch(()=>showGate("The Reading Room could not be reached. Please try again.",true));
