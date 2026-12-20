@@ -13,7 +13,7 @@ function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"
 function formatInlineWords(words){
   let bold=false,italic=false,red=false;
   return words.map(raw=>{
-    return raw.split(/(\\[\\[red\\]\\]|\\[\\[\\/red\\]\\]|\\*\\*|\\*)/g).filter(Boolean).map(token=>{
+    return raw.split(/(\[\[red\]\]|\[\[\/red\]\]|\*\*|\*)/g).filter(Boolean).map(token=>{
       if(token==="**"){bold=!bold;return "";}
       if(token==="*"){italic=!italic;return "";}
       if(token==="[[red]]"){red=true;return "";}
