@@ -89,3 +89,49 @@
 /* Compact chat bubbles: the active POV is sage, other speakers are warm grey. */
 
 [hidden]{display:none!important}.classified-gate{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:36px 18px}.classified-panel{width:min(460px,100%);text-align:center;padding:34px 30px;background:linear-gradient(155deg,#172940,#101d31);border:1px solid #9eb9ca35;border-radius:8px;box-shadow:0 24px 70px #0005}.classified-kicker{font-size:.58rem;letter-spacing:2.5px;color:#9db8c8;font-weight:700}.classified-cover-preview{position:relative;width:min(190px,65%);aspect-ratio:3/4;margin:22px auto 25px;overflow:hidden;border:1px solid #b8c9d455}.classified-cover-preview img{width:100%;height:100%;object-fit:cover;filter:blur(5px) brightness(.65);transform:scale(1.08)}.classified-cover-preview span{position:absolute;inset:0;display:grid;place-items:center;padding:18px;color:#f0f3f4;font-weight:700;letter-spacing:2px;text-align:center}.classified-panel h1{font:400 1.8rem var(--serif);color:#edf2f1}.classified-copy{color:#a9bac4;font-size:.82rem;line-height:1.7}.classified-form{display:grid;gap:10px;text-align:left;margin:22px 0 12px}.classified-form label{font-size:.72rem;color:#c2d4dc}.classified-form input{width:100%;padding:12px;border:1px solid #a9c2d044;border-radius:4px;background:#0b1727;color:#f0f5f6;font:inherit}.classified-form button{padding:12px;border:1px solid #b6d0dc66;border-radius:4px;background:#b6d0dc;color:#142337;font-weight:700;cursor:pointer}.classified-status{min-height:1.3em;color:#b9d3de;font-size:.76rem}.classified-status.is-error{color:#e7a6ad}.classified-back{display:inline-block;margin-top:15px;color:#a8bfcb;font-size:.75rem}@media(max-width:650px){.classified-panel{padding:27px 20px}.classified-gate{min-height:calc(100vh - 62px)}}
+
+
+/* =========================================================
+   FINA — CHAPTER V ONWARDS
+   Crimson-red hardcover, a restrained violet undertone,
+   and scattered organic black ink/liquid marks.
+   The existing book transition animation remains unchanged.
+   ========================================================= */
+.transition-cover.fina-late-cover{
+  isolation:isolate;
+  border-color:rgba(231,190,199,.48);
+  background:
+    radial-gradient(ellipse at 72% 18%,rgba(100,53,112,.58),transparent 43%),
+    radial-gradient(ellipse at 18% 82%,rgba(75,24,58,.7),transparent 48%),
+    linear-gradient(145deg,#8d2438 0%,#641a32 42%,#38172f 76%,#25172e 100%);
+  box-shadow:inset 9px 0 13px rgba(255,226,230,.08),inset -5px 0 13px rgba(0,0,0,.38),inset 0 0 45px rgba(9,3,12,.28);
+}
+.transition-cover.fina-late-cover:before{
+  border-color:rgba(244,207,211,.38);
+  box-shadow:0 0 0 1px rgba(18,5,13,.2),inset 0 0 22px rgba(12,3,10,.12);
+}
+.transition-cover.fina-late-cover:after{border-color:rgba(224,181,199,.2)}
+.fina-late-cover .cover-ornament{color:#f0c9d2;text-shadow:0 0 13px rgba(229,168,193,.38)}
+.fina-late-cover .cover-author,.fina-late-cover .cover-bottom{color:#e7bdc8}
+.fina-late-cover .cover-title{color:#fff0f0;text-shadow:0 2px 9px rgba(15,3,10,.55)}
+.fina-late-cover .cover-chapter{color:#f1cbd3}
+.fina-ink-drop{
+  position:absolute;
+  z-index:0;
+  display:block;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 36% 30%,#21151d 0%,#100d13 62%,#08090d 100%);
+  box-shadow:inset 2px 2px 5px rgba(255,255,255,.055),0 2px 8px rgba(0,0,0,.22);
+  opacity:.88;
+}
+.ink-drop-one{width:72px;height:45px;top:13%;left:8%;border-radius:58% 42% 63% 37% / 44% 54% 46% 56%;transform:rotate(-28deg)}
+.ink-drop-two{width:43px;height:68px;top:31%;right:9%;border-radius:36% 64% 42% 58% / 57% 37% 63% 43%;transform:rotate(23deg)}
+.ink-drop-three{width:88px;height:39px;bottom:23%;left:5%;border-radius:43% 57% 31% 69% / 54% 40% 60% 46%;transform:rotate(17deg)}
+.ink-drop-four{width:35px;height:52px;bottom:12%;right:15%;border-radius:61% 39% 56% 44% / 38% 57% 43% 62%;transform:rotate(-19deg)}
+.ink-drop-five{width:23px;height:24px;top:19%;right:27%;border-radius:44% 56% 39% 61% / 52% 42% 58% 48%;opacity:.72}
+.fina-late-cover .cover-ornament,.fina-late-cover .cover-author,.fina-late-cover .cover-title,.fina-late-cover .cover-bottom,.fina-late-cover .cover-chapter,.fina-late-cover .cover-subtitle{position:relative;z-index:2}
+@media(max-width:650px){
+  .ink-drop-one{width:58px;height:36px}
+  .ink-drop-two{width:34px;height:54px}
+  .ink-drop-three{width:68px;height:31px}
+}
