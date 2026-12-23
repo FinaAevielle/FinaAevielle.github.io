@@ -373,3 +373,5 @@ main section{padding:112px 0}
 .journal-art{display:block;width:100%;height:145px;object-fit:cover;object-position:center 34%;border-radius:12px;margin-top:20px;border:1px solid var(--editorial-line);filter:saturate(.88);}
 @media(max-width:900px){.personal-hero-art{height:480px}.about-portrait.personal-about-art{min-height:480px}}
 @media(max-width:680px){.personal-hero-art{height:390px;width:100%}.journal-art{height:190px}.about-portrait.personal-about-art{min-height:430px}}
+
+.journal-art-credit{display:block;margin-top:7px;color:#9cabc4;font:.58rem 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;}
