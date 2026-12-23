@@ -375,3 +375,18 @@ main section{padding:112px 0}
 @media(max-width:680px){.personal-hero-art{height:390px;width:100%}.journal-art{height:190px}.about-portrait.personal-about-art{min-height:430px}}
 
 .journal-art-credit{display:block;margin-top:7px;color:#9cabc4;font:.58rem 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;}
+
+
+/* Phase IV — Game banner archive + restored chapel hero */
+.personal-hero-art{all:unset;}
+.hero-art .chapel-art{display:block;width:112%;max-width:780px;height:auto;max-height:680px;object-fit:contain;transform:translateX(3%);filter:drop-shadow(0 36px 70px rgba(0,0,0,.55));}
+.hero-art .art-caption{right:0;bottom:7%;font-size:1.2rem;}
+.game-cover{height:168px;position:relative;overflow:hidden;margin-bottom:20px;background:#101a2d;border-bottom:1px solid var(--editorial-line);}
+.game-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.88) brightness(.88);}
+.game-card:hover .game-cover img{transform:scale(1.045);filter:saturate(1) brightness(1);}
+.game-cover:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(5,10,20,.55),transparent 58%);pointer-events:none;}
+.game-cover:after{content:none;}
+.game-cover span{z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.85);}
+.game-card{padding-top:0;}
+@media(max-width:900px){.hero-art .chapel-art{width:110%;max-height:540px}.hero-art .art-caption{font-size:1.05rem}}
+@media(max-width:680px){.hero-art{min-height:350px}.hero-art .chapel-art{width:100%;max-height:410px;transform:none}.hero-art .art-caption{right:2%;bottom:1%;font-size:.95rem}.game-cover{height:190px}}
