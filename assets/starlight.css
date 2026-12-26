@@ -85,3 +85,18 @@ button,input,textarea,select{accent-color:#59cbed}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Starlight identity refinements */
+.brand-subtitle{display:inline-block;margin-left:8px;color:#72cce9;font-size:.53rem;letter-spacing:.2em;vertical-align:middle}
+.hero-art{isolation:isolate;min-height:390px;display:grid;place-items:center}
+.hero-art::before{content:"";position:absolute;width:min(31vw,350px);aspect-ratio:1;border:1px solid rgba(115,220,255,.35);border-radius:50%;box-shadow:0 0 0 22px rgba(89,200,240,.035),0 0 0 52px rgba(89,200,240,.025),inset 0 0 50px rgba(72,190,235,.09);transform:rotate(-24deg);animation:starlightOrbit 28s linear infinite}
+.hero-art::after{content:"A";position:absolute;display:grid;place-items:center;width:128px;height:128px;border-radius:50%;font:700 4rem/1 Inter,system-ui,sans-serif;color:#dff6ff;text-shadow:0 0 28px rgba(91,220,255,.9);background:radial-gradient(circle,rgba(97,205,244,.22),rgba(8,30,48,.18) 68%,transparent 70%);border:1px solid rgba(137,224,255,.4);box-shadow:0 0 50px rgba(65,186,231,.22),inset 0 0 35px rgba(65,186,231,.15)}
+.hero-art .chapel-art{display:none!important}
+.hero-star{z-index:2;color:#a8eaff!important;text-shadow:0 0 18px rgba(91,220,255,.9)}
+.hero-star.s1{transform:translate(-145px,-100px)}
+.hero-star.s2{transform:translate(160px,65px)}
+.hero-star.s3{transform:translate(105px,-145px)}
+.hero-art .art-caption{position:absolute;bottom:12px;z-index:3}
+@keyframes starlightOrbit{to{transform:rotate(336deg)}}
+@media(max-width:760px){.hero-art{min-height:300px}.hero-art::before{width:min(70vw,280px)}.hero-art::after{width:100px;height:100px;font-size:3rem}}
+@media(prefers-reduced-motion:reduce){.hero-art::before{animation:none}}
