@@ -31,3 +31,46 @@
 @media(max-width:760px){.map-intro{padding:55px 0 30px}.constellation{height:auto;min-height:600px;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:18px;padding:30px 12px}.constellation-lines{opacity:.45}.star-node{position:relative;left:auto!important;top:auto!important;transform:none;min-width:0;width:100%;padding:12px 7px;gap:7px;flex-direction:column;text-align:center}.star-node:hover,.star-node:focus-visible{transform:translateY(-3px)}.node-label{text-align:center;white-space:normal}.node-label b{font-size:1.05rem;white-space:normal}.node-label small{white-space:normal;font-size:.6rem}.star-core{width:48px;height:48px}.map-dust{display:none}.map-legend{grid-template-columns:1fr;padding-bottom:45px}}
 @media(max-width:420px){.map-topline{font-size:.53rem;padding:15px 13px}.star-shell{width:calc(100% - 26px)}.constellation{gap:10px;padding:24px 7px}.node-label b{font-size:.96rem}.node-label small{font-size:.56rem}}
 @media(prefers-reduced-motion:reduce){.star-node,.star-core{transition:none}}
+
+/* STAR MAP ATLAS — phase 03 editorial navigation layer */
+.star-map-page .map-intro{padding:78px 0 42px}
+.star-map-page .map-intro h1{font-size:clamp(3.7rem,9vw,6.5rem);letter-spacing:-.075em}
+.star-map-page .atlas-status{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:27px auto 0}
+.atlas-status span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(132,205,239,.16);border-radius:999px;background:rgba(10,29,47,.58);color:#88aec4;font:600 .53rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.13em}
+.atlas-status span:first-child{color:#a6e7f4}
+.atlas-status i{width:6px;height:6px;border-radius:50%;background:#64e2c0;box-shadow:0 0 12px rgba(100,226,192,.75)}
+.star-map-page .constellation-panel{border-radius:24px;background:linear-gradient(145deg,rgba(13,38,59,.92),rgba(5,19,33,.96));box-shadow:0 28px 90px rgba(0,0,0,.32),inset 0 1px rgba(210,240,255,.035)}
+.star-map-page .map-topline{padding:17px 23px;background:rgba(5,18,31,.42);font-family:Inter,system-ui,sans-serif}
+.map-panel-title{color:#a9c9dc;font-weight:700}
+.map-live-count{display:flex;align-items:center;gap:8px;color:#7da6bf}
+.map-live-count i{width:6px;height:6px;border-radius:50%;background:#64e2c0;box-shadow:0 0 10px rgba(100,226,192,.7)}
+.star-map-page .constellation{height:610px;background:radial-gradient(ellipse at 51% 46%,rgba(54,150,190,.15),transparent 55%),radial-gradient(ellipse at 15% 82%,rgba(68,123,164,.09),transparent 30%),linear-gradient(135deg,rgba(8,25,42,.18),rgba(9,29,47,.38))}
+.star-map-page .constellation:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.9%,rgba(119,190,222,.055) 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,rgba(119,190,222,.045) 50%,transparent 50.1%);opacity:.45}
+.star-map-page .constellation-lines path{stroke:rgba(133,213,242,.32);stroke-width:1.45;stroke-dasharray:3 9}
+.star-map-page .constellation-lines .line-faint{stroke:rgba(119,216,245,.18)}
+.star-map-page .star-node{min-width:198px;padding:11px 14px;background:rgba(5,20,34,.18);backdrop-filter:blur(4px)}
+.star-map-page .star-node:hover,.star-map-page .star-node:focus-visible{background:rgba(23,68,91,.58);border-color:rgba(104,218,255,.42);box-shadow:0 10px 32px rgba(0,0,0,.2),0 0 30px rgba(74,194,232,.09)}
+.star-map-page .star-core{width:45px;height:45px;border:1px solid rgba(141,219,246,.13);background:radial-gradient(circle,rgba(139,224,255,.28),rgba(53,127,163,.1) 60%,transparent 72%);text-shadow:0 0 20px #76dfff}
+.star-map-page .node-label b{font-family:Inter,system-ui,sans-serif;font-size:.83rem;font-weight:650;letter-spacing:-.015em}
+.star-map-page .node-label small{font-size:.59rem;letter-spacing:.025em}
+.map-grid-label{position:absolute;z-index:1;color:rgba(123,174,201,.42);font:600 .48rem Inter,system-ui,sans-serif;letter-spacing:.17em;pointer-events:none}
+.map-grid-label-top{top:19px;left:23px}.map-grid-label-bottom{right:23px;bottom:17px}
+.star-map-page .map-footnote{background:rgba(5,18,31,.35);font-size:.94rem}
+.star-map-page .map-legend{gap:13px;padding:20px 0 72px}
+.star-map-page .map-legend>div{position:relative;min-height:86px;padding:18px 20px;background:linear-gradient(120deg,rgba(14,39,59,.75),rgba(7,23,39,.72));border-radius:15px}
+.star-map-page .legend-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(110,211,244,.2);border-radius:12px;background:rgba(71,166,203,.08);font-size:1.15rem}
+.star-map-page .map-legend b{font:650 .84rem Inter,system-ui,sans-serif}
+.star-map-page .map-legend small{font-size:.67rem}
+.legend-index{margin-left:auto;color:#648da6;font:600 .48rem Inter,system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap}
+.star-map-page .site-footer{padding-top:30px}
+@media(max-width:760px){
+ .star-map-page .map-intro{padding:55px 0 32px}
+ .star-map-page .constellation{min-height:610px;gap:15px;padding:42px 13px}
+ .star-map-page .star-node{background:rgba(7,25,42,.45);border-color:rgba(132,205,239,.12);border-radius:14px}
+ .star-map-page .node-label b{font-size:.75rem}
+ .map-grid-label{font-size:.4rem}.map-grid-label-top{top:14px;left:14px}.map-grid-label-bottom{right:14px;bottom:13px}
+ .star-map-page .map-legend>div{align-items:flex-start}
+ .legend-index{display:none}
+}
+@media(max-width:440px){.atlas-status span{font-size:.45rem;padding:7px 9px}.star-map-page .map-topline{padding:15px 13px}.map-panel-title{font-size:.49rem}.map-live-count{font-size:.49rem}}
+@media(prefers-reduced-motion:reduce){.star-map-page .star-node,.star-map-page .star-core{transition:none}}
