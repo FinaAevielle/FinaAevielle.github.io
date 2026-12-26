@@ -45,6 +45,9 @@
       return;
     }
 
+    const pendingItems = items.filter(element => !element.classList.contains("aevielle-visible"));
+    if (!pendingItems.length) return;
+
     revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -54,7 +57,7 @@
       });
     }, { threshold: 0.01, rootMargin: "0px 0px -5% 0px" });
 
-    items.forEach(element => {
+    pendingItems.forEach(element => {
       element.classList.add("aevielle-reveal", "aevielle-hidden");
       revealObserver.observe(element);
     });
