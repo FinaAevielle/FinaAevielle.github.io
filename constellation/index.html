@@ -3,37 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101d30">
-  <meta name="description" content="Wander through Aevielle's little constellation — projects, stories, memories, and quiet creations beneath the stars.">
-  <title>Starlight Atlas — Aevielle</title>
+  <meta name="theme-color" content="#06111f">
+  <meta name="description" content="Explore the Aevielle Star Map: a living atlas of projects, stories, memories, and quiet creations.">
+  <title>Star Map Atlas — Aevielle: Starlight</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon-starlight.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../assets/a-new-chapter.css">
-  <link rel="stylesheet" href="../assets/star-map.css">
-  <link rel="stylesheet" href="../assets/starlight.css?v=1">
+  <link rel="stylesheet" href="../assets/star-map.css?v=2">
+  <link rel="stylesheet" href="../assets/starlight.css?v=3">
 </head>
 <body class="star-map-page">
   <div class="site-bg" aria-hidden="true"></div>
   <canvas id="stardust" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="shell nav">
-      <a class="brand" href="../">✧ AEVIELLE</a>
-      <a class="map-home" href="../">Return to Starlight ↗</a>
+      <a class="brand" href="../">✧ AEVIELLE <span class="brand-subtitle">ST★RLIGHT</span></a>
+      <a class="map-home" href="../">Return to Command Center <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main class="star-shell">
     <section class="map-intro">
-      <p class="eyebrow">✧ A GUIDE TO OUR LITTLE UNIVERSE ✧</p>
+      <p class="eyebrow">✧ NAVIGATION SYSTEM · ATLAS 001 ✧</p>
       <h1>The Star <em>Map.</em></h1>
-      <p>Every little light has a place and a story. Choose a star, follow its path, and wander through the corners of Aevielle.</p>
-      <span class="map-coordinates">CELESTIAL ATLAS · AEVIELLE / 001</span>
+      <p>A small universe, mapped one light at a time. Select a destination and follow its signal into another corner of Aevielle.</p>
+      <div class="atlas-status" aria-label="Atlas status">
+        <span><i aria-hidden="true"></i> ATLAS ONLINE</span>
+        <span>SECTOR AE–001</span>
+        <span>7 REGISTERED DESTINATIONS</span>
+      </div>
     </section>
 
     <section class="constellation-panel" aria-label="Interactive constellation map">
-      <div class="map-topline"><span>THE KNOWN CONSTELLATIONS</span><span><i></i> <b id="star-count">7</b> STARS TO EXPLORE</span></div>
+      <div class="map-topline">
+        <span class="map-panel-title">01 / CELESTIAL NAVIGATION</span>
+        <span class="map-live-count"><i aria-hidden="true"></i> <b id="star-count">7</b> DESTINATIONS</span>
+      </div>
       <div class="constellation" id="constellation">
+        <div class="map-grid-label map-grid-label-top" aria-hidden="true">NORTHERN REACH · 00:01</div>
+        <div class="map-grid-label map-grid-label-bottom" aria-hidden="true">A PRIVATE UNIVERSE / CHARTED BY AEVIELLE</div>
         <svg class="constellation-lines" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
           <path d="M155 155 L355 105 L505 245 L730 135 L845 325 L650 475 L385 485 L155 355 Z" />
           <path d="M355 105 L385 485 M505 245 L845 325 M155 155 L155 355 M505 245 L650 475 M155 355 L245 505 L290 515" />
@@ -65,16 +74,16 @@
         <span class="map-dust dust-three" aria-hidden="true">✦</span>
         <span class="map-dust dust-four" aria-hidden="true">·</span>
       </div>
-      <div class="map-footnote"><span>✧</span> The map will grow as new little worlds find their place.</div>
+      <div class="map-footnote"><span>✧</span> Every destination holds a different piece of this little universe.</div>
     </section>
 
-    <section class="map-legend">
-      <div><span class="legend-mark">✧</span><p><b>Follow a light</b><small>Each star opens a real place in the website.</small></p></div>
-      <div><span class="legend-mark">☾</span><p><b>Take your time</b><small>There is no fixed path. Wander wherever curiosity leads.</small></p></div>
+    <section class="map-legend" aria-label="How to explore">
+      <div><span class="legend-mark">⌖</span><p><b>Choose a destination</b><small>Every marked star opens a real page or section.</small></p><span class="legend-index">GUIDE / 01</span></div>
+      <div><span class="legend-mark">☾</span><p><b>Wander at your own pace</b><small>There is no required route through this universe.</small></p><span class="legend-index">GUIDE / 02</span></div>
     </section>
   </main>
-  <footer class="site-footer"><strong>✧ Aevielle ✧</strong><p>A little universe, still becoming.</p><p><a href="../">Return to the chapel</a></p></footer>
-  <script src="../assets/star-map.js" defer></script>
-  <script src="../assets/starlight.js?v=1" defer></script>
+  <footer class="site-footer"><strong>✧ Aevielle: Starlight ✧</strong><p>A little universe, still becoming.</p><p><a href="../">Return to the Command Center</a></p></footer>
+  <script src="../assets/star-map.js?v=2" defer></script>
+  <script src="../assets/starlight.js?v=3" defer></script>
 </body>
 </html>
