@@ -17,8 +17,8 @@ A personal website presented as an elegant sci-fi exploration interface. Visual 
 - `/#projects` — Project database
 - `/#beta-testing` — Game archive
 - `/#music` — Starlight radio
-- `/constellation/` — Star Map
-- `/journal/` — Written Stars
+- `/constellation/` — Star Map Atlas
+- `/journal/` — Written Stars archive and private writing desk
 - `/library/` — Library landing
 - `/library/reader.html` — Reading room
 - `/library/guestbook.html` — Guestbook
@@ -28,12 +28,14 @@ A personal website presented as an elegant sci-fi exploration interface. Visual 
 ## Shared assets
 - `assets/starlight.css` — global design tokens and visual overrides
 - `assets/starlight.js` — small shared navigation enhancements
+- `assets/star-map.css` / `assets/star-map.js` — Star Map layout and ambient canvas
+- `assets/written-stars.css` / `assets/written-stars.js` — journal presentation and local letter draft
 - Existing feature-specific CSS and JavaScript remain responsible for their own interactions.
 
 ## Rollout phases
 1. Foundation: shared design tokens, typography, responsive surfaces, accessibility.
 2. Main interface: command-center hierarchy, local-time display, archive telemetry, quick-launch modules, and global navigation.
-3. Modules: Star Map, Written Stars, and Library visual integration.
+3. Modules: Star Map atlas and Written Stars editorial archive.
 4. Interactions: reduced-motion-safe transitions, audio controls, and visitor analytics.
 5. QA: check anchors, page routes, Supabase flows, responsive layouts, and GitHub Pages deployment.
 
@@ -43,3 +45,4 @@ A personal website presented as an elegant sci-fi exploration interface. Visual 
 - Preserve the nine beta-game entries and their banner images.
 - Keep the Star Map header in normal document flow (not sticky).
 - Keep the existing music file and user-controlled playback.
+- Keep Written Stars drafts in the existing browser-local storage key; do not transmit private letters to a server.
