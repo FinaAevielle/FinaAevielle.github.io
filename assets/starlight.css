@@ -7,6 +7,10 @@
   --st-ice:#b9e7ff;--st-cyan:#5bdcff;--st-muted:#8faabd;
   --st-text:#eaf6ff;--st-shadow:0 24px 70px rgba(0,0,0,.28);
   --st-radius:20px;
+  /* Legacy component tokens mapped into the Starlight palette. */
+  --night:#06111f;--night-2:#0a1b2c;--twilight:#12304a;--mist:#6fa9c6;
+  --ice:#b9e7ff;--moon:#eaf6ff;--silver:#c7dce9;--gold:#77d8f5;
+  --muted:#8faabd;--line:rgba(132,205,239,.19);--glass:rgba(12,29,47,.78);
 }
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{background:var(--st-bg)!important;color:var(--st-text)}
