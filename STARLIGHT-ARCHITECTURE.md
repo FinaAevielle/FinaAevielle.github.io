@@ -32,7 +32,7 @@ A personal website presented as an elegant sci-fi exploration interface. Visual 
 
 ## Rollout phases
 1. Foundation: shared design tokens, typography, responsive surfaces, accessibility.
-2. Main interface: command-center hierarchy and global navigation.
+2. Main interface: command-center hierarchy, local-time display, archive telemetry, quick-launch modules, and global navigation.
 3. Modules: Star Map, Written Stars, and Library visual integration.
 4. Interactions: reduced-motion-safe transitions, audio controls, and visitor analytics.
 5. QA: check anchors, page routes, Supabase flows, responsive layouts, and GitHub Pages deployment.

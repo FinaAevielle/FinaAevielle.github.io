@@ -3,6 +3,20 @@
   const year = document.getElementById("year");
   if (year && !year.textContent.trim()) year.textContent = String(new Date().getFullYear());
 
+
+  // Display the visitor's own local clock; no location or external service is requested.
+  const clock = document.querySelector("[data-st-clock]");
+  const clockDate = document.querySelector("[data-st-date]");
+  if (clock && clockDate) {
+    const updateClock = () => {
+      const now = new Date();
+      clock.textContent = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
+      clockDate.textContent = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "2-digit", month: "short", year: "numeric" }).format(now);
+    };
+    updateClock();
+    window.setInterval(updateClock, 30000);
+  }
+
   // Mark the current navigation destination without changing existing routing.
   const path = location.pathname.replace(/\/$/, "") || "/";
   document.querySelectorAll(".nav-links a, .topbar nav a").forEach(link => {
