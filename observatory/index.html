@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="The Starlight Observatory — a quiet, privacy-conscious view of Aevielle's visitor activity.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon-starlight.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../assets/starlight.css?v=3">
+  <link rel="stylesheet" href="../page-motion.css?v=7">
+  <link rel="stylesheet" href="observatory.css?v=1">
+  <title>Starlight Observatory — Aevielle</title>
+</head>
+<body class="observatory-page">
+  <div class="observatory-sky" aria-hidden="true"></div>
+  <header class="observatory-header">
+    <a class="observatory-brand" href="../" aria-label="Aevielle Starlight home"><span>✧</span> AEVIELLE <small>STARLIGHT NEXUS</small></a>
+    <nav aria-label="Observatory navigation">
+      <a href="../">Home</a>
+      <a href="../constellation/">Star Map</a>
+      <a href="../journal/">Written Stars</a>
+      <a href="../library/">Library</a>
+    </nav>
+  </header>
+
+  <main class="observatory-shell">
+    <section class="observatory-hero" aria-labelledby="observatory-title">
+      <p class="obs-kicker">SYSTEM 09 · MEASUREMENT & DISCOVERY</p>
+      <div class="obs-title-row">
+        <div>
+          <h1 id="observatory-title">The <span>Observatory.</span></h1>
+          <p class="obs-lede">A quiet window into the journeys passing through this little corner of the internet. Only real measurements belong here.</p>
+        </div>
+        <div class="obs-orbit" aria-hidden="true"><span class="obs-orbit-ring"></span><span class="obs-orbit-core">✧</span><i>✦</i></div>
+      </div>
+    </section>
+
+    <section class="obs-status-panel" aria-labelledby="connection-title">
+      <div class="obs-panel-heading">
+        <div>
+          <p class="obs-overline">ANALYTICS CONNECTION</p>
+          <h2 id="connection-title">The signal is not connected yet.</h2>
+        </div>
+        <span class="obs-status"><i></i> AWAITING SETUP</span>
+      </div>
+      <p class="obs-status-copy">This Observatory is prepared for privacy-conscious analytics, but no provider has been connected. Visitor numbers are intentionally hidden until a real data source is configured.</p>
+      <div class="obs-metric-grid" aria-label="Analytics metrics unavailable until connection">
+        <article class="obs-metric"><span>VISITORS</span><strong>—</strong><small>Awaiting verified data</small></article>
+        <article class="obs-metric"><span>PAGE VIEWS</span><strong>—</strong><small>Awaiting verified data</small></article>
+        <article class="obs-metric"><span>TOP PAGES</span><strong>—</strong><small>Awaiting verified data</small></article>
+        <article class="obs-metric"><span>REFERRERS</span><strong>—</strong><small>Awaiting verified data</small></article>
+      </div>
+      <div class="obs-data-note"><span aria-hidden="true">ⓘ</span><p><strong>No sample numbers are shown.</strong> Once connected, this panel can display only the measurements the selected provider actually makes available.</p></div>
+    </section>
+
+    <section class="obs-setup-grid" aria-label="Analytics setup">
+      <article class="obs-setup-card obs-provider-card">
+        <p class="obs-overline">RECOMMENDED PROVIDER</p>
+        <div class="obs-provider-heading"><div class="obs-provider-mark">G</div><div><h2>GoatCounter</h2><span>Open-source · privacy-conscious analytics</span></div></div>
+        <p>GoatCounter is a lightweight option designed to avoid persistent visitor identifiers and cookies. It provides useful page-view and referral statistics without turning this personal website into an advertising tracker.</p>
+        <div class="obs-provider-actions">
+          <a class="obs-button obs-button-primary" href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">Explore GoatCounter ↗</a>
+          <a class="obs-text-link" href="https://www.goatcounter.com/help/start" target="_blank" rel="noopener noreferrer">Read setup guide ↗</a>
+        </div>
+        <p class="obs-footnote">Provider recommendation only. No tracking script is loaded by this page yet.</p>
+      </article>
+
+      <article class="obs-setup-card obs-steps-card">
+        <p class="obs-overline">CONNECTION CHECKLIST</p>
+        <h2>Bring the signal online.</h2>
+        <ol class="obs-steps">
+          <li><span>01</span><div><strong>Create a GoatCounter site</strong><p>Choose a site code and register the Aevielle website address.</p></div></li>
+          <li><span>02</span><div><strong>Share the public site code</strong><p>The site code is used for the public counting endpoint; never share an account password or API key.</p></div></li>
+          <li><span>03</span><div><strong>Connect and verify</strong><p>The tracking script can then be added to the public pages and tested before real metrics appear here.</p></div></li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="obs-privacy" aria-labelledby="privacy-title">
+      <div class="obs-privacy-symbol" aria-hidden="true">⌑</div>
+      <div><p class="obs-overline">A SMALL PRIVACY PROMISE</p><h2 id="privacy-title">Measure visits, not people.</h2><p>The goal is to understand which pages are useful and how visitors discover the site — not to identify individual readers. No analytics account key, private Library content, guestbook messages, or writing drafts should ever be exposed to a browser-side script.</p></div>
+    </section>
+
+    <footer class="obs-footer"><span>AEVIELLE / STARLIGHT OBSERVATORY</span><span>REAL SIGNALS ONLY · TAKE YOUR TIME</span></footer>
+  </main>
+  <script src="observatory.js?v=1" defer></script>
+  <script src="../page-motion.js?v=7" defer></script>
+</body>
+</html>

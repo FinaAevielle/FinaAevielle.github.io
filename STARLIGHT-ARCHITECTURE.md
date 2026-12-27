@@ -24,10 +24,12 @@ A personal website presented as an elegant sci-fi exploration interface. Visual 
 - `/library/guestbook.html` — Guestbook
 - `/library/author.html` — Author workspace
 - `/library/librarian.html` — Librarian desk
+- `/observatory/` — privacy-conscious visitor analytics and connection status
 
 ## Shared assets
 - `assets/starlight.css` — global design tokens and visual overrides
 - `assets/starlight.js` — local-time display and current-destination cues
+- `/observatory/observatory.css` and `observatory.js` — dedicated analytics landing and honest unconnected state
 - `assets/a-new-chapter.js` — responsive home navigation, ambient canvas, and user-controlled radio playback
 - `page-motion.js` / `page-motion.css` — reduced-motion-aware page entrance and one-time scroll reveals
 - `assets/star-map.css` / `assets/star-map.js` — Star Map layout and ambient canvas
@@ -39,9 +41,9 @@ A personal website presented as an elegant sci-fi exploration interface. Visual 
 2. Main interface: command-center hierarchy, local-time display, archive telemetry, quick-launch modules, and global navigation.
 3. Modules: Star Map atlas and Written Stars editorial archive.
 4. Interactions: accessible responsive navigation, one-time scroll reveals, reduced-motion handling, and accessible user-controlled audio controls.
-5. Measurement: select a privacy-conscious visitor analytics provider before adding real traffic measurement; never display fabricated visit counts.
-6. QA: check anchors, page routes, Supabase flows, responsive layouts, and GitHub Pages deployment.
-6. QA: check anchors, page routes, Supabase flows, responsive layouts, and GitHub Pages deployment.
+5. Observatory: introduce a privacy-first analytics landing; GoatCounter is the recommended provider, pending site-code setup. Do not expose API keys in client-side code or display fabricated metrics.
+6. Measurement: add the real tracking endpoint only after the site code is supplied; verify events before displaying counts.
+7. QA: check anchors, page routes, Supabase flows, responsive layouts, and GitHub Pages deployment.
 
 ## Preservation checklist
 - Do not remove existing Library HTML, CSS, JS, Supabase configuration, or SQL schema.
